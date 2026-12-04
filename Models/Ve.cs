@@ -22,4 +22,5 @@ public partial class Ve
     public virtual CheckIn? CheckIn { get; set; }
 
     public virtual DangKy MaDangKyNavigation { get; set; } = null!;
+    
 }

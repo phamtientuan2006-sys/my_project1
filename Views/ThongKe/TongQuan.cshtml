@@ -1,0 +1,268 @@
+@model EventHub.Models.ThongKeTongQuanViewModel
+@using System.Globalization
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Dashboard tổng quan";
+    var thamDu = Model.TyLeThamDu.ToString("0.#", CultureInfo.InvariantCulture);
+    var tongVaiTro = Model.NguoiDungTheoVaiTro.Sum(x => x.SoLuong);
+    if (tongVaiTro <= 0) tongVaiTro = 1;
+}
+
+<div class="db-banner">
+    <div class="position-relative z-1">
+        <span class="hm-badge mb-2">
+            <span class="hm-badge-dot" aria-hidden="true"></span>
+            <span>Trung tâm điều hành hệ thống</span>
+        </span>
+        <h1 class="h3 fw-bold mb-1">Xin chào, Quản trị viên!</h1>
+        <p class="mb-0 text-light opacity-75 small">
+            Theo dõi hiệu suất sự kiện, lượt đăng ký vé và vận hành check-in theo thời gian thực &middot; Hôm nay @DateTime.Now.ToString("dd/MM/yyyy")
+        </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 position-relative z-1">
+        <a asp-controller="QuanLySuKien" asp-action="Index" class="eh-btn-ghost">
+            <i class="bi bi-kanban"></i> Quản lý sự kiện
+        </a>
+        <a asp-controller="QuanTri" asp-action="Index" class="eh-btn-ghost">
+            <i class="bi bi-people"></i> Tài khoản
+        </a>
+        <a asp-controller="QuanLySuKien" asp-action="Create" class="eh-btn-primary">
+            <i class="bi bi-plus-circle"></i> Tạo sự kiện mới
+        </a>
+    </div>
+</div>
+
+<div class="db-kpi-grid">
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico"><i class="bi bi-calendar2-event"></i></div>
+            <span class="db-kpi-pill is-indigo">Sự kiện</span>
+        </div>
+        <div>
+            <div class="db-kpi-num">@Model.TongSuKien</div>
+            <div class="db-kpi-sub">Tổng sự kiện trên hệ thống</div>
+        </div>
+    </div>
+
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico is-sky"><i class="bi bi-people"></i></div>
+            <span class="db-kpi-pill is-sky">Tài khoản</span>
+        </div>
+        <div>
+            <div class="db-kpi-num">@Model.TongNguoiDung</div>
+            <div class="db-kpi-sub">Người dùng đã đăng ký</div>
+        </div>
+    </div>
+
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico is-amber"><i class="bi bi-ticket-perforated"></i></div>
+            <span class="db-kpi-pill is-amber">Vé phát hành</span>
+        </div>
+        <div>
+            <div class="db-kpi-num">@Model.TongDangKy</div>
+            <div class="db-kpi-sub">Lượt đăng ký hợp lệ</div>
+        </div>
+    </div>
+
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico is-emerald"><i class="bi bi-patch-check"></i></div>
+            <span class="db-kpi-pill">@thamDu% tham dự</span>
+        </div>
+        <div>
+            <div class="db-kpi-num text-success">@Model.TongCheckIn</div>
+            <div class="db-kpi-sub">Tổng lượt check-in thành công</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-xl-8">
+        <div class="eh-card h-100">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-0">Xu hướng đăng ký 14 ngày gần nhất</h2>
+                    <p class="small text-muted mb-0">Biểu đồ lượt đăng ký vé mới mỗi ngày</p>
+                </div>
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">14 ngày qua</span>
+            </div>
+            <div style="height:280px;">
+                <canvas id="bieuDoNgay"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="eh-card h-100 d-flex flex-column">
+            <h2 class="h5 fw-bold mb-1">Trạng thái sự kiện</h2>
+            <p class="small text-muted mb-3">Phân bổ số lượng sự kiện hiện tại</p>
+
+            @if (!Model.SuKienTheoTrangThai.Any())
+            {
+                <div class="text-muted small my-auto text-center py-4">Chưa có sự kiện nào.</div>
+            }
+            else
+            {
+                <div class="mx-auto mb-3" style="width:190px; height:190px;">
+                    <canvas id="bieuDoTrangThai"></canvas>
+                </div>
+                <div class="d-grid gap-2 mt-auto">
+                    @foreach (var x in Model.SuKienTheoTrangThai)
+                    {
+                        <div class="d-flex justify-content-between align-items-center small px-2 py-1 rounded-2 bg-light">
+                            <span class="fw-semibold text-dark">@x.Ten</span>
+                            <span class="fw-bold text-primary">@x.SoLuong</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="eh-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-0">Phân bổ người dùng</h2>
+                    <p class="small text-muted mb-0">Tỷ trọng theo từng vai trò hệ thống</p>
+                </div>
+                <a asp-controller="QuanTri" asp-action="Index" class="au-link small">Quản lý</a>
+            </div>
+            <div class="d-grid gap-3">
+                @foreach (var x in Model.NguoiDungTheoVaiTro)
+                {
+                    var pct = (int)Math.Round(x.SoLuong * 100.0 / tongVaiTro);
+                    <div>
+                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                            <span class="text-dark">@x.Ten</span>
+                            <span class="text-muted">@x.SoLuong (@pct%)</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height:8px;">
+                            <div class="progress-bar" style="width:@(pct)%; background: linear-gradient(90deg, #4f46e5, #7c3aed);"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="dg-panel h-100">
+            <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center bg-white">
+                <div>
+                    <h2 class="h5 fw-bold mb-0"><i class="bi bi-trophy text-warning me-1"></i> Top 5 sự kiện nổi bật</h2>
+                    <p class="small text-muted mb-0">Xếp hạng theo số lượt đăng ký cao nhất</p>
+                </div>
+                <a asp-controller="QuanLySuKien" asp-action="Index" class="au-link small">Xem tất cả</a>
+            </div>
+            @if (!Model.TopSuKien.Any())
+            {
+                <div class="p-4 text-muted text-center">Chưa có dữ liệu sự kiện.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="dg-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Sự kiện</th>
+                                <th scope="col" class="text-end">Đăng ký</th>
+                                <th scope="col" class="text-end">Check-in</th>
+                                <th scope="col" style="min-width:130px;">Tỷ lệ tham dự</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ var rank = 1; }
+                            @foreach (var s in Model.TopSuKien)
+                            {
+                                var rate = s.SoDangKy == 0 ? 0 : Math.Clamp((int)Math.Round(s.SoCheckIn * 100.0 / s.SoDangKy), 0, 100);
+                                <tr>
+                                    <td>
+                                        <span class="badge @(rank == 1 ? "bg-warning text-dark" : "bg-light text-dark border") rounded-pill">@rank</span>
+                                    </td>
+                                    <td class="nt-name">@s.TieuDe</td>
+                                    <td class="text-end ql-num">@s.SoDangKy</td>
+                                    <td class="text-end ql-num text-success">@s.SoCheckIn</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress flex-grow-1 rounded-pill" style="height:6px;">
+                                                <div class="progress-bar bg-success" style="width:@(rate)%"></div>
+                                            </div>
+                                            <span class="small fw-bold text-muted" style="width:36px;">@rate%</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                rank++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        const ctx = document.getElementById('bieuDoNgay').getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, 260);
+        grad.addColorStop(0, 'rgba(79, 70, 229, 0.30)');
+        grad.addColorStop(1, 'rgba(79, 70, 229, 0.0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(JsonSerializer.Serialize(Model.NhanNgay)),
+                datasets: [{
+                    label: 'Đăng ký mới',
+                    data: @Html.Raw(JsonSerializer.Serialize(Model.SoDangKyTheoNgay)),
+                    borderColor: '#4f46e5',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#4f46e5',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    backgroundColor: grad,
+                    fill: true,
+                    tension: 0.35
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }
+                }
+            }
+        });
+
+        const ttCanvas = document.getElementById('bieuDoTrangThai');
+        if (ttCanvas) {
+            new Chart(ttCanvas, {
+                type: 'doughnut',
+                data: {
+                    labels: @Html.Raw(JsonSerializer.Serialize(Model.SuKienTheoTrangThai.Select(x => x.Ten))),
+                    datasets: [{
+                        data: @Html.Raw(JsonSerializer.Serialize(Model.SuKienTheoTrangThai.Select(x => x.SoLuong))),
+                        backgroundColor: ['#4f46e5', '#10b981', '#0ea5e9', '#94a3b8', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    </script>
+}

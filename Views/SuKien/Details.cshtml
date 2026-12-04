@@ -1,86 +1,243 @@
-﻿@model EventHub.Models.SuKien
+@model EventHub.Models.SuKien
+@using EventHub.Models
 @{
     ViewData["Title"] = Model.TieuDe;
     var soCho = ViewBag.SoChoConLai as EventHub.Models.VwSoChoConLai;
+    var daDangKy = (ViewBag.DaDangKy as bool?) ?? false;
+    var lyDoDong = ViewBag.LyDoDong as string;
+    var sucChua = Model.SucChua > 0 ? Model.SucChua : 1;
+    var daDangKyCount = soCho?.SoDaDangKy ?? 0;
+    var conLai = soCho?.SoChoConLai ?? Model.SucChua;
+    var tyLeLapDay = Math.Clamp((int)Math.Round(daDangKyCount * 100.0 / sucChua), 0, 100);
 }
 
-<div class="container py-4">
-    <div class="mb-3">
-        <a asp-action="Index" class="btn btn-link px-0">&larr; Quay lại danh sách sự kiện</a>
-    </div>
+<section class="dt-hero">
+    <div class="container position-relative z-1">
+        <a asp-action="Index" class="dt-back">
+            <i class="bi bi-arrow-left"></i> Quay lại danh sách sự kiện
+        </a>
 
-    <div class="card shadow-sm mb-4">
-        <div class="card-body">
-            <span class="badge bg-secondary mb-2">@Model.MaChuDeNavigation?.TenChuDe</span>
-            <h2 class="card-title">@Model.TieuDe</h2>
-            <p class="text-muted">
-                <strong>Thời gian:</strong> @Model.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm") - @Model.ThoiGianKetThuc.ToString("dd/MM/yyyy HH:mm")<br />
-                <strong>Địa điểm:</strong> @(Model.DiaDiem ?? "Đang cập nhật")<br />
-                <strong>Người tổ chức:</strong> @Model.MaNguoiToChucNavigation?.HoTen
-            </p>
-            @if (soCho != null)
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            @if (!string.IsNullOrWhiteSpace(Model.MaChuDeNavigation?.TenChuDe))
             {
-                @*Hiện thông báo thành công/lỗi do Controller gửi sang (TemData chỉ sống đến lần tải trang kế tiếp )*@
-                @if (TempData["loi"] != null)
+                <span class="badge bg-light text-dark px-3 py-2 rounded-pill fw-semibold">
+                    <i class="bi bi-tag me-1"></i> @Model.MaChuDeNavigation.TenChuDe
+                </span>
+            }
+            <span class="ql-st is-@Model.TrangThai">@ThoiGianHelper.NhanSuKien(Model.TrangThai)</span>
+        </div>
+
+        <h1 class="dt-title">@Model.TieuDe</h1>
+
+        <div class="dt-meta-row">
+            <div class="dt-meta-chip">
+                <i class="bi bi-calendar-event text-info"></i>
+                <span>@Model.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy") &ndash; @Model.ThoiGianKetThuc.ToString("HH:mm, dd/MM/yyyy")</span>
+            </div>
+            <div class="dt-meta-chip">
+                <i class="bi bi-geo-alt text-info"></i>
+                <span>@(Model.DiaDiem ?? "Đang cập nhật")</span>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.MaNguoiToChucNavigation?.HoTen))
+            {
+                <div class="dt-meta-chip">
+                    <i class="bi bi-building text-info"></i>
+                    <span>Tổ chức bởi <strong>@Model.MaNguoiToChucNavigation.HoTen</strong></span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="container pb-5">
+    @if (TempData["Loi"] != null)
+    {
+        <div class="ql-error mt-4" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Loi"]</div>
+    }
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice mt-4" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+
+    @if (Model.TrangThai == "Nhap")
+    {
+        <div class="alert alert-warning mt-4 rounded-4"><i class="bi bi-eye-slash me-1"></i> Sự kiện đang ở trạng thái nháp. Chỉ bạn hoặc quản trị viên nhìn thấy trang này.</div>
+    }
+    else if (Model.TrangThai == "DaHuy")
+    {
+        <div class="ql-error mt-4"><i class="bi bi-x-octagon-fill"></i> Sự kiện này đã bị hủy.</div>
+    }
+
+    <div class="dt-layout">
+        <div>
+            @if (!string.IsNullOrWhiteSpace(Model.AnhBia))
+            {
+                <img src="@Model.AnhBia" alt="@Model.TieuDe" class="dt-cover" />
+            }
+
+            <section class="dt-card">
+                <h2 class="dt-sec-h"><i class="bi bi-info-circle text-primary"></i> Giới thiệu sự kiện</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.MoTa))
                 {
-                    <div class="alert alert-danger">@TempData["loi"]</div>
+                    <p class="dt-desc">@Model.MoTa</p>
                 }
+                else
+                {
+                    <p class="text-muted mb-0">Thông tin mô tả chi tiết đang được ban tổ chức cập nhật.</p>
+                }
+            </section>
+
+            <section class="dt-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="dt-sec-h mb-0"><i class="bi bi-clock-history text-primary"></i> Lịch trình các phiên hội thảo</h2>
+                    <span class="badge bg-light text-dark border">@(Model.PhienHoiThaos?.Count ?? 0) phiên</span>
+                </div>
+
+                @if (Model.PhienHoiThaos == null || !Model.PhienHoiThaos.Any())
+                {
+                    <div class="ci-empty py-4">
+                        <div class="ci-empty-icon mb-2"><i class="bi bi-calendar2-minus"></i></div>
+                        <p class="mb-0">Sự kiện chưa có lịch phiên hội thảo chi tiết.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="dt-timeline">
+                        @foreach (var phien in Model.PhienHoiThaos.OrderBy(p => p.ThoiGianBatDau))
+                        {
+                            <article class="dt-session">
+                                <div class="dt-session-top">
+                                    <span class="dt-time-badge">
+                                        <i class="bi bi-clock"></i>
+                                        @phien.ThoiGianBatDau.ToString("dd/MM HH:mm") &ndash; @phien.ThoiGianKetThuc.ToString("HH:mm")
+                                    </span>
+                                    @if (!string.IsNullOrWhiteSpace(phien.PhongHop))
+                                    {
+                                        <span class="dt-room-badge">
+                                            <i class="bi bi-door-open"></i> @phien.PhongHop
+                                        </span>
+                                    }
+                                </div>
+
+                                <h3 class="dt-session-title">@phien.TieuDe</h3>
+
+                                @if (!string.IsNullOrWhiteSpace(phien.MoTa))
+                                {
+                                    <p class="small text-muted mb-2">@phien.MoTa</p>
+                                }
+
+                                @if (phien.MaDienGia.Any())
+                                {
+                                    <div class="dt-speakers">
+                                        @foreach (var dg in phien.MaDienGia)
+                                        {
+                                            <span class="dt-speaker-chip">
+                                                <i class="bi bi-mic text-primary"></i>
+                                                @dg.HoTen@(string.IsNullOrWhiteSpace(dg.DonVi) ? "" : $" · {dg.DonVi}")
+                                            </span>
+                                        }
+                                    </div>
+                                }
+                            </article>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+
+        <aside class="dt-sticky">
+            <div class="dt-card">
+                <h2 class="dt-sec-h"><i class="bi bi-ticket-perforated text-primary"></i> Thông tin đăng ký</h2>
+
+                @if (soCho != null)
+                {
+                    <div class="mb-3 p-3 rounded-3 bg-light border">
+                        <div class="d-flex justify-content-between align-items-center small fw-semibold">
+                            <span>Tình trạng chỗ ngồi</span>
+                            <span class="@(conLai > 0 ? "text-success" : "text-danger")">
+                                Còn @conLai / @Model.SucChua chỗ
+                            </span>
+                        </div>
+                        <div class="dt-cap-bar">
+                            <div class="dt-cap-fill" style="width:@(tyLeLapDay)%"></div>
+                        </div>
+                        <div class="small text-muted">Đã có @daDangKyCount người đăng ký tham dự</div>
+                    </div>
+                }
+
+                <ul class="list-unstyled d-grid gap-2 small mb-4">
+                    <li class="d-flex gap-2">
+                        <i class="bi bi-calendar3 text-primary mt-1"></i>
+                        <div>
+                            <div class="text-muted">Thời gian bắt đầu</div>
+                            <strong class="text-dark">@Model.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")</strong>
+                        </div>
+                    </li>
+                    <li class="d-flex gap-2">
+                        <i class="bi bi-geo-alt text-primary mt-1"></i>
+                        <div>
+                            <div class="text-muted">Địa điểm</div>
+                            <strong class="text-dark">@(Model.DiaDiem ?? "Đang cập nhật")</strong>
+                        </div>
+                    </li>
+                    @if (Model.HanDangKy != null)
+                    {
+                        <li class="d-flex gap-2">
+                            <i class="bi bi-hourglass-split text-primary mt-1"></i>
+                            <div>
+                                <div class="text-muted">Hạn đăng ký</div>
+                                <strong class="text-dark">@Model.HanDangKy.Value.ToString("HH:mm, dd/MM/yyyy")</strong>
+                            </div>
+                        </li>
+                    }
+                </ul>
+
                 @if (User.Identity != null && User.Identity.IsAuthenticated)
                 {
                     @if (User.IsInRole("NguoiThamDu"))
                     {
-                        <form asp-controller="DangKy" asp-action="Tao" method="post">
-                            <input type="hidden" name="maSuKien" value="@Model.MaSuKien" />
-                            <button type="submit" class="btn btn-primary">Đăng ký tham dự</button>
-                        </form>
+                        @if (daDangKy)
+                        {
+                            <a asp-controller="Ve" asp-action="Index" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
+                                <i class="bi bi-qr-code me-1"></i> Bạn đã đăng ký &ndash; Xem vé ngay
+                            </a>
+                        }
+                        else if (lyDoDong == null)
+                        {
+                            <form asp-controller="DangKy" asp-action="Tao" method="post">
+                                <input type="hidden" name="maSuKien" value="@Model.MaSuKien" />
+                                <button type="submit" class="eh-btn-primary w-100 py-2 fs-6">
+                                    <i class="bi bi-check2-circle"></i> Đăng ký tham dự ngay
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="alert alert-secondary mb-0 rounded-3 small">@lyDoDong</div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-light border mb-0 rounded-3 small text-muted">
+                            Đăng nhập bằng tài khoản Người tham dự để thực hiện đăng ký vé.
+                        </div>
                     }
                 }
                 else
                 {
-                    <a class="btn btn-outline-primary"
-                       href="/Identity/Account/Login?returnUrl=@Uri.EscapeDataString(Context.Request.Path)">
-                        Đăng nhập để đăng ký
-                    </a>
-                }
-                <div class="alert alert-light border">
-                    <strong>Số chỗ còn lại:</strong> @soCho.SoChoConLai
-                </div>
-            }
-            @if (!string.IsNullOrWhiteSpace(Model.MoTa))
-            {
-                <p class="mt-3">@Model.MoTa</p>
-            }
-        </div>
-    </div>
-
-    <h4 class="mb-3">Các phiên hội thảo</h4>
-    @if (Model.PhienHoiThaos == null || !Model.PhienHoiThaos.Any())
-    {
-        <div class="alert alert-info">Sự kiện chưa có phiên hội thảo nào.</div>
-    }
-    else
-    {
-        <div class="list-group">
-            @foreach (var phien in Model.PhienHoiThaos)
-            {
-                <div class="list-group-item">
-                    <h5 class="mb-1">@phien.TieuDe</h5>
-                    <p class="mb-1 small text-muted">
-                        <strong>Thời gian:</strong> @phien.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm") - @phien.ThoiGianKetThuc.ToString("dd/MM/yyyy HH:mm")
-                        @if (!string.IsNullOrWhiteSpace(phien.PhongHop))
-                        {
-                            <span> | <strong>Phòng:</strong> @phien.PhongHop</span>
-                        }
-                    </p>
-                    @if (phien.MaDienGia.Any())
+                    @if (lyDoDong == null)
                     {
-                        <p class="mb-0 small">
-                            <strong>Diễn giả:</strong>
-                            @string.Join(", ", phien.MaDienGia.Select(d => d.HoTen))
-                        </p>
+                        <a class="eh-btn-primary w-100 py-2"
+                           href="/Identity/Account/Login?returnUrl=@Uri.EscapeDataString(Context.Request.Path)">
+                            <i class="bi bi-box-arrow-in-right"></i> Đăng nhập để đăng ký
+                        </a>
                     }
-                </div>
-            }
-        </div>
-    }
+                    else
+                    {
+                        <div class="alert alert-secondary mb-0 rounded-3 small">@lyDoDong</div>
+                    }
+                }
+            </div>
+        </aside>
+    </div>
 </div>

@@ -1,0 +1,68 @@
+@model EventHub.Models.PhienFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="ql-error" role="alert"></div>
+<input type="hidden" asp-for="MaPhien" />
+<input type="hidden" asp-for="MaSuKien" />
+
+<div class="mb-3">
+    <label asp-for="TieuDe" class="form-label"></label>
+    <input asp-for="TieuDe" class="form-control" placeholder="Ví dụ: Keynote: Tương lai của AI tạo sinh" />
+    <span asp-validation-for="TieuDe" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="MoTa" class="form-label"></label>
+    <textarea asp-for="MoTa" class="form-control" rows="3" placeholder="Tóm tắt nội dung chính của phiên..."></textarea>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label asp-for="PhongHop" class="form-label"></label>
+        <input asp-for="PhongHop" class="form-control" placeholder="Hội trường A / Phòng 302" />
+        <span asp-validation-for="PhongHop" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ThoiGianBatDau" class="form-label"></label>
+        <input asp-for="ThoiGianBatDau" type="datetime-local" class="form-control" />
+        <span asp-validation-for="ThoiGianBatDau" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ThoiGianKetThuc" class="form-label"></label>
+        <input asp-for="ThoiGianKetThuc" type="datetime-local" class="form-control" />
+        <span asp-validation-for="ThoiGianKetThuc" class="text-danger small"></span>
+    </div>
+</div>
+
+<div>
+    <label class="form-label d-block mb-2">Diễn giả tham gia phiên</label>
+    @{
+        var dsDienGia = (List<EventHub.Models.DienGium>)ViewBag.DienGia;
+    }
+    @if (!dsDienGia.Any())
+    {
+        <div class="p-3 rounded-3 bg-light border small text-muted">
+            Chưa có diễn giả nào trong hệ thống. <a asp-controller="DienGia" asp-action="Create" class="au-link">Thêm diễn giả mới</a> rồi quay lại.
+        </div>
+    }
+    else
+    {
+        <div class="row g-2">
+            @foreach (var dg in dsDienGia)
+            {
+                <div class="col-md-6">
+                    <label class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 border bg-light cursor-pointer" for="dg@(dg.MaDienGia)">
+                        <input class="form-check-input m-0" type="checkbox" name="DienGiaIds" value="@dg.MaDienGia"
+                               id="dg@(dg.MaDienGia)" @(Model.DienGiaIds.Contains(dg.MaDienGia) ? "checked" : "") />
+                        <span class="small fw-semibold text-dark">
+                            @dg.HoTen
+                            @if (!string.IsNullOrEmpty(dg.DonVi))
+                            {
+                                <span class="text-muted fw-normal">&middot; @dg.DonVi</span>
+                            }
+                        </span>
+                    </label>
+                </div>
+            }
+        </div>
+    }
+</div>

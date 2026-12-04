@@ -1,0 +1,82 @@
+@model List<EventHub.Models.DienGium>
+@{
+    ViewData["Title"] = "Diễn giả";
+
+    string ChuCai(string? hoTen)
+    {
+        if (string.IsNullOrWhiteSpace(hoTen)) return "?";
+        var tu = hoTen.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return tu[^1].Substring(0, 1).ToUpper();
+    }
+}
+
+<div class="container-fluid dg-wrap">
+    <header class="dg-head">
+        <div>
+            <span class="hm-eyebrow">Quản lý nội dung</span>
+            <h1 class="ci-title">Danh sách diễn giả</h1>
+            @if (Model.Any())
+            {
+                <p class="ci-sub">Hiện có @Model.Count diễn giả trong hệ thống để gắn vào các phiên hội thảo.</p>
+            }
+            else
+            {
+                <p class="ci-sub">Lưu trữ hồ sơ diễn giả và chuyên gia tham dự sự kiện.</p>
+            }
+        </div>
+        <a asp-action="Create" class="dg-add"><i class="bi bi-plus-circle"></i> Thêm diễn giả</a>
+    </header>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true"><i class="bi bi-mic"></i></div>
+            <h2>Chưa có diễn giả nào</h2>
+            <p>Thêm diễn giả đầu tiên để gắn họ vào các phiên hội thảo của sự kiện.</p>
+            <a asp-action="Create" class="dg-add mt-3"><i class="bi bi-plus-circle"></i> Thêm diễn giả</a>
+        </div>
+    }
+    else
+    {
+        <div class="dg-panel table-responsive">
+            <table class="dg-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Diễn giả</th>
+                        <th scope="col">Đơn vị / Tổ chức</th>
+                        <th scope="col">Email liên hệ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="dg-person">
+                                    <span class="dg-avatar" aria-hidden="true">@ChuCai(d.HoTen)</span>
+                                    <span class="dg-name">@d.HoTen</span>
+                                </div>
+                            </td>
+                            <td>@(string.IsNullOrWhiteSpace(d.DonVi) ? "—" : d.DonVi)</td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(d.Email))
+                                {
+                                    <a class="dg-mail" href="mailto:@d.Email"><i class="bi bi-envelope me-1"></i>@d.Email</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

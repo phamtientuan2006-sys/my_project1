@@ -1,0 +1,160 @@
+@model EventHub.Models.SuKien
+@{
+    ViewData["Title"] = "Quét vé: " + Model.TieuDe;
+}
+
+<div class="container dg-wrap">
+    <a asp-action="Index" class="nt-back"><i class="bi bi-arrow-left"></i> Chọn sự kiện khác</a>
+
+    <header class="dg-head">
+        <div>
+            <span class="hm-eyebrow">Trạm check-in</span>
+            <h1 class="ci-title">@Model.TieuDe</h1>
+            <p class="ci-sub">
+                <i class="bi bi-calendar3 me-1"></i> @Model.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")
+                @if (!string.IsNullOrWhiteSpace(Model.DiaDiem))
+                {
+                    <span> &middot; <i class="bi bi-geo-alt me-1"></i> @Model.DiaDiem</span>
+                }
+            </p>
+        </div>
+    </header>
+
+    @Html.AntiForgeryToken()
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="eh-card h-100">
+                <h2 class="h5 fw-bold mb-1"><i class="bi bi-qr-code-scan text-primary me-1"></i> Quét mã QR bằng camera</h2>
+                <p class="small text-muted mb-3">Đưa mã QR trên vé điện tử của khách vào khung camera bên dưới.</p>
+                <div id="reader" class="rounded-4 overflow-hidden border bg-dark" style="width:100%"></div>
+                <div id="ketqua" class="mt-3"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="eh-card h-100">
+                <h2 class="h5 fw-bold mb-1"><i class="bi bi-person-check text-primary me-1"></i> Check-in thủ công</h2>
+                <p class="small text-muted mb-3">Dùng khi khách quên điện thoại hoặc mã QR không quét được.</p>
+                <div class="input-group mb-3">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input id="tuKhoa" class="form-control" placeholder="Nhập họ tên hoặc email khách..." />
+                    <button id="btnTim" class="dg-add rounded-start-0" type="button">Tìm kiếm</button>
+                </div>
+                <div id="dsTimKiem" class="d-grid gap-2"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script>
+        const maSuKien = @Model.MaSuKien;
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        const khungKetQua = document.getElementById('ketqua');
+        let dangXuLy = false;
+
+        function hienKetQua(kq) {
+            khungKetQua.innerHTML = '';
+            const div = document.createElement('div');
+            div.className = kq.thanhCong ? 'dg-notice mb-0' : 'ql-error mb-0';
+            div.textContent = (kq.hoTen ? kq.hoTen + ' - ' : '') + kq.thongBao;
+            khungKetQua.appendChild(div);
+        }
+
+        async function guiMa(soVe, hinhThuc, lyDo = '') {
+            try {
+                const res = await fetch('/CheckIn/XacNhan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'RequestVerificationToken': token
+                    },
+                    body: new URLSearchParams({ maSuKien: maSuKien, soVe: soVe, hinhThuc: hinhThuc, lyDo: lyDo })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const kq = await res.json();
+                hienKetQua(kq);
+                return kq;
+            } catch (e) {
+                hienKetQua({ thanhCong: false, thongBao: 'Lỗi kết nối, hãy thử lại.' });
+            }
+        }
+
+        async function khiQuetDuoc(noiDung) {
+            if (dangXuLy) return;
+            dangXuLy = true;
+            await guiMa(noiDung, 'QR');
+            setTimeout(() => dangXuLy = false, 2500);
+        }
+
+        const scanner = new Html5Qrcode('reader');
+        scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 250 }, khiQuetDuoc)
+            .catch(err => hienKetQua({ thanhCong: false, thongBao: 'Không mở được camera: ' + err }));
+
+        async function timKiem() {
+            const res = await fetch('/CheckIn/TimKiem', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': token
+                },
+                body: new URLSearchParams({
+                    maSuKien: maSuKien,
+                    tuKhoa: document.getElementById('tuKhoa').value
+                })
+            });
+            const ds = await res.json();
+            const khung = document.getElementById('dsTimKiem');
+            khung.innerHTML = '';
+            if (ds.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'text-muted small p-3 rounded-3 bg-light border text-center';
+                empty.textContent = 'Không tìm thấy người tham dự phù hợp.';
+                khung.appendChild(empty);
+                return;
+            }
+
+            ds.forEach(nguoi => {
+                const dong = document.createElement('div');
+                dong.className = 'd-flex justify-content-between align-items-center border rounded-3 p-3 bg-light';
+
+                const thongTin = document.createElement('div');
+                const ten = document.createElement('div');
+                ten.className = 'fw-bold text-dark';
+                ten.textContent = nguoi.hoTen;
+                const mail = document.createElement('div');
+                mail.className = 'small text-muted';
+                mail.textContent = nguoi.email;
+                thongTin.appendChild(ten);
+                thongTin.appendChild(mail);
+
+                const nut = document.createElement('button');
+                nut.type = 'button';
+                nut.className = nguoi.trangThai === 'DaSuDung' ? 'ql-btn is-go' : 'dg-add py-1 px-3';
+                nut.textContent = nguoi.trangThai === 'DaSuDung' ? 'Đã check-in' : 'Check-in';
+                nut.disabled = nguoi.trangThai !== 'HopLe';
+                nut.addEventListener('click', async () => {
+                    const lyDo = prompt('Nhập lý do check-in thủ công (ví dụ: khách quên điện thoại):');
+                    if (!lyDo || !lyDo.trim()) return;
+                    const kq = await guiMa(nguoi.soVe, 'ThuCong', lyDo.trim());
+                    if (kq && kq.thanhCong) {
+                        nut.className = 'ql-btn is-go';
+                        nut.textContent = 'Đã check-in';
+                        nut.disabled = true;
+                    }
+                });
+
+                dong.appendChild(thongTin);
+                dong.appendChild(nut);
+                khung.appendChild(dong);
+            });
+        }
+
+        document.getElementById('btnTim').addEventListener('click', timKiem);
+        document.getElementById('tuKhoa').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); timKiem(); }
+        });
+    </script>
+}

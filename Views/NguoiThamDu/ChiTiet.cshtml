@@ -1,0 +1,133 @@
+@model EventHub.Models.DangKy
+@using EventHub.Models
+@{
+    ViewData["Title"] = "Chi tiết đăng ký";
+    var ve = Model.Ve;
+    var checkIn = ve?.CheckIn;
+}
+
+<div class="container eh-form-shell">
+    <a asp-action="Index" asp-route-maSuKien="@Model.MaSuKien" class="nt-back">
+        <i class="bi bi-arrow-left"></i> Danh sách người tham dự
+    </a>
+
+    <header class="mb-4">
+        <span class="hm-eyebrow">Hồ sơ đăng ký</span>
+        <h1 class="ci-title">@Model.MaNguoiDungNavigation.HoTen</h1>
+        <p class="ci-sub">@Model.MaSuKienNavigation.TieuDe</p>
+    </header>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="eh-card h-100">
+                <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+                    <i class="bi bi-person me-1 text-primary"></i> Người tham dự
+                </h2>
+                <dl class="d-grid gap-2 mb-0 small">
+                    <div class="d-flex justify-content-between">
+                        <dt class="text-muted fw-semibold">Email</dt>
+                        <dd class="mb-0 fw-semibold text-dark">@Model.MaNguoiDungNavigation.Email</dd>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <dt class="text-muted fw-semibold">Số điện thoại</dt>
+                        <dd class="mb-0 fw-semibold text-dark">@(string.IsNullOrWhiteSpace(Model.MaNguoiDungNavigation.SoDienThoai) ? "—" : Model.MaNguoiDungNavigation.SoDienThoai)</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="eh-card h-100">
+                <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+                    <i class="bi bi-calendar-check me-1 text-primary"></i> Thông tin đăng ký
+                </h2>
+                <dl class="d-grid gap-2 mb-0 small">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <dt class="text-muted fw-semibold">Trạng thái</dt>
+                        <dd class="mb-0">
+                            <span class="nt-badge @(Model.TrangThai == "DaDangKy" ? "is-reg" : "is-cancel")">
+                                @ThoiGianHelper.NhanDangKy(Model.TrangThai)
+                            </span>
+                        </dd>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <dt class="text-muted fw-semibold">Ngày đăng ký</dt>
+                        <dd class="mb-0 fw-semibold text-dark">@ThoiGianHelper.Gio(Model.NgayDangKy)</dd>
+                    </div>
+                    @if (Model.NgayHuy != null)
+                    {
+                        <div class="d-flex justify-content-between">
+                            <dt class="text-muted fw-semibold">Ngày hủy</dt>
+                            <dd class="mb-0 fw-semibold text-danger">@ThoiGianHelper.Gio(Model.NgayHuy)</dd>
+                        </div>
+                    }
+                </dl>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="eh-card h-100">
+                <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+                    <i class="bi bi-qr-code me-1 text-primary"></i> Vé điện tử
+                </h2>
+                @if (ve == null)
+                {
+                    <p class="text-muted small mb-0">Chưa có vé được phát hành.</p>
+                }
+                else
+                {
+                    <dl class="d-grid gap-2 mb-0 small">
+                        <div class="d-flex justify-content-between">
+                            <dt class="text-muted fw-semibold">Trạng thái vé</dt>
+                            <dd class="mb-0 fw-bold text-dark">@ThoiGianHelper.NhanVe(ve.TrangThai)</dd>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <dt class="text-muted fw-semibold">Mã vé</dt>
+                            <dd class="mb-0 font-monospace fw-semibold">••••@ve.SoVe.Substring(Math.Max(0, ve.SoVe.Length - 6))</dd>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <dt class="text-muted fw-semibold">Ngày phát hành</dt>
+                            <dd class="mb-0 fw-semibold text-dark">@ThoiGianHelper.Gio(ve.NgayPhatHanh)</dd>
+                        </div>
+                    </dl>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="eh-card h-100">
+                <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+                    <i class="bi bi-upc-scan me-1 text-primary"></i> Lịch sử check-in
+                </h2>
+                @if (checkIn == null)
+                {
+                    <p class="text-muted small mb-0">Người tham dự chưa check-in.</p>
+                }
+                else
+                {
+                    <dl class="d-grid gap-2 mb-0 small">
+                        <div class="d-flex justify-content-between">
+                            <dt class="text-muted fw-semibold">Thời điểm</dt>
+                            <dd class="mb-0 fw-bold text-success">@ThoiGianHelper.Gio(checkIn.ThoiGianCheckIn)</dd>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <dt class="text-muted fw-semibold">Hình thức</dt>
+                            <dd class="mb-0 fw-semibold text-dark">@ThoiGianHelper.NhanHinhThuc(checkIn.HinhThuc)</dd>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <dt class="text-muted fw-semibold">Nhân viên</dt>
+                            <dd class="mb-0 fw-semibold text-dark">@checkIn.MaPhanCongNavigation.MaNhanVienNavigation.HoTen</dd>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(checkIn.GhiChu))
+                        {
+                            <div class="d-flex justify-content-between">
+                                <dt class="text-muted fw-semibold">Lý do</dt>
+                                <dd class="mb-0 text-dark">@checkIn.GhiChu</dd>
+                            </div>
+                        }
+                    </dl>
+                }
+            </div>
+        </div>
+    </div>
+</div>

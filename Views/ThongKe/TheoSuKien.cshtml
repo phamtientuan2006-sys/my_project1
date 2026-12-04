@@ -1,0 +1,202 @@
+@model EventHub.Models.ThongKeSuKienViewModel
+@using System.Globalization
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Thống kê: " + Model.SuKien.TieuDe;
+    var lapDay = Model.TyLeLapDay.ToString("0.#", CultureInfo.InvariantCulture);
+    var thamDu = Model.TyLeThamDu.ToString("0.#", CultureInfo.InvariantCulture);
+}
+
+<a asp-controller="QuanLySuKien" asp-action="ChiTiet" asp-route-id="@Model.SuKien.MaSuKien" class="nt-back">
+    <i class="bi bi-arrow-left"></i> Chi tiết sự kiện
+</a>
+
+<div class="db-banner">
+    <div class="position-relative z-1">
+        <span class="hm-badge mb-2">
+            <i class="bi bi-bar-chart-line"></i> Báo cáo hiệu suất sự kiện
+        </span>
+        <h1 class="h3 fw-bold mb-1">@Model.SuKien.TieuDe</h1>
+        <p class="mb-0 text-light opacity-75 small">
+            <i class="bi bi-calendar3 me-1"></i> @Model.SuKien.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")
+            &middot; Sức chứa @Model.SuKien.SucChua chỗ
+        </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 position-relative z-1">
+        <a asp-controller="NguoiThamDu" asp-action="Index" asp-route-maSuKien="@Model.SuKien.MaSuKien" class="eh-btn-primary">
+            <i class="bi bi-people"></i> Danh sách người tham dự
+        </a>
+    </div>
+</div>
+
+<div class="db-kpi-grid">
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico"><i class="bi bi-ticket-perforated"></i></div>
+            <span class="db-kpi-pill is-indigo">@lapDay% lấp đầy</span>
+        </div>
+        <div>
+            <div class="db-kpi-num">@Model.TongDangKy</div>
+            <div class="db-kpi-sub">Đã đăng ký / @Model.SuKien.SucChua chỗ</div>
+        </div>
+    </div>
+
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico is-emerald"><i class="bi bi-check2-circle"></i></div>
+            <span class="db-kpi-pill">@thamDu% tham dự</span>
+        </div>
+        <div>
+            <div class="db-kpi-num text-success">@Model.DaCheckIn</div>
+            <div class="db-kpi-sub">Đã check-in thành công</div>
+        </div>
+    </div>
+
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico is-amber"><i class="bi bi-hourglass-split"></i></div>
+            <span class="db-kpi-pill is-amber">Đang chờ</span>
+        </div>
+        <div>
+            <div class="db-kpi-num text-warning">@Model.ChuaCheckIn</div>
+            <div class="db-kpi-sub">Chưa check-in</div>
+        </div>
+    </div>
+
+    <div class="db-kpi">
+        <div class="db-kpi-top">
+            <div class="eh-kpi-ico is-rose"><i class="bi bi-x-circle"></i></div>
+            <span class="db-kpi-pill" style="background:var(--eh-rose-soft);color:#991b1b;">Đã hủy</span>
+        </div>
+        <div>
+            <div class="db-kpi-num text-danger">@Model.DaHuy</div>
+            <div class="db-kpi-sub">Lượt hủy đăng ký</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="eh-card h-100">
+            <h2 class="h5 fw-bold mb-1">Số lượt check-in theo giờ</h2>
+            <p class="small text-muted mb-3">Lưu lượng khách check-in phân theo từng khung giờ</p>
+            @if (!Model.NhanGio.Any())
+            {
+                <div class="ci-empty py-4">
+                    <p class="mb-0">Chưa có lượt check-in nào được ghi nhận.</p>
+                </div>
+            }
+            else
+            {
+                <div style="height:260px;">
+                    <canvas id="bieuDoGio"></canvas>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="eh-card h-100 d-flex flex-column justify-content-between">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Tỷ lệ lấp đầy &amp; Tham dự</h2>
+                <p class="small text-muted mb-4">Đo lường hiệu quả thu hút và tỷ lệ đến thực tế</p>
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                        <span>Tỷ lệ lấp đầy (đăng ký / sức chứa)</span>
+                        <strong class="text-primary">@lapDay%</strong>
+                    </div>
+                    <div class="progress rounded-pill" style="height:10px;">
+                        <div class="progress-bar" style="width:@(lapDay)%; background: linear-gradient(90deg, #4f46e5, #7c3aed);"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                        <span>Tỷ lệ tham dự (check-in / đăng ký)</span>
+                        <strong class="text-success">@thamDu%</strong>
+                    </div>
+                    <div class="progress rounded-pill" style="height:10px;">
+                        <div class="progress-bar bg-success" style="width:@(thamDu)%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-3 bg-light border mt-4 small text-muted">
+                <i class="bi bi-info-circle text-primary me-1"></i>
+                Dữ liệu cập nhật tức thời mỗi khi có đăng ký mới hoặc nhân viên quét QR tại cổng.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="eh-card h-100">
+            <h2 class="h5 fw-bold mb-3"><i class="bi bi-qr-code-scan text-primary me-1"></i> Hình thức check-in</h2>
+            <div class="d-grid gap-2">
+                <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light border">
+                    <span class="fw-medium"><i class="bi bi-qr-code me-2 text-primary"></i>Quét mã QR</span>
+                    <span class="badge bg-primary rounded-pill px-3 py-2">@Model.CheckInQr</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light border">
+                    <span class="fw-medium"><i class="bi bi-keyboard me-2 text-secondary"></i>Check-in thủ công</span>
+                    <span class="badge bg-secondary rounded-pill px-3 py-2">@Model.CheckInThuCong</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="eh-card h-100">
+            <h2 class="h5 fw-bold mb-3"><i class="bi bi-person-check text-primary me-1"></i> Check-in theo nhân viên</h2>
+            @if (!Model.TheoNhanVien.Any())
+            {
+                <p class="text-muted mb-0">Chưa có dữ liệu.</p>
+            }
+            else
+            {
+                <div class="d-grid gap-2">
+                    @foreach (var nv in Model.TheoNhanVien)
+                    {
+                        <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light border">
+                            <span class="fw-medium">@nv.Ten</span>
+                            <span class="badge bg-success rounded-pill px-3 py-2">@nv.SoLuong</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (Model.NhanGio.Any())
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+        <script>
+            new Chart(document.getElementById('bieuDoGio'), {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(JsonSerializer.Serialize(Model.NhanGio)),
+                    datasets: [{
+                        label: 'Lượt check-in',
+                        data: @Html.Raw(JsonSerializer.Serialize(Model.SoCheckInTheoGio)),
+                        backgroundColor: '#10b981',
+                        borderRadius: 8,
+                        maxBarThickness: 44
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }
+                    }
+                }
+            });
+        </script>
+    }
+}

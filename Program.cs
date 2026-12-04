@@ -2,6 +2,7 @@ using EventHub.Data;
 using EventHub.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using EventHub.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,28 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.Zero);
+// Các Service dùng chung cho controller MVC và Web API.
+builder.Services.AddScoped<ICheckInService, CheckInService>();
+builder.Services.AddScoped<IDangKyService, DangKyService>();
+builder.Services.AddScoped<IThongKeService, ThongKeService>();
+
+// Gọi /api mà chưa đăng nhập hoặc sai quyền thì trả 401/403 (JSON) thay vì chuyển hướng sang trang đăng nhập.
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.Events.OnRedirectToLogin = ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api")) { ctx.Response.StatusCode = 401; return Task.CompletedTask; }
+        ctx.Response.Redirect(ctx.RedirectUri);
+        return Task.CompletedTask;
+    };
+    o.Events.OnRedirectToAccessDenied = ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api")) { ctx.Response.StatusCode = 403; return Task.CompletedTask; }
+        ctx.Response.Redirect(ctx.RedirectUri);
+        return Task.CompletedTask;
+    };
+});
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -37,6 +60,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 

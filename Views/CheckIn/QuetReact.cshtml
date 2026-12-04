@@ -1,0 +1,19 @@
+@model EventHub.Models.SuKien
+@{
+    ViewData["Title"] = "Quét vé: " + Model.TieuDe;
+}
+
+<div class="container dg-wrap">
+    <a asp-action="Index" class="nt-back"><i class="bi bi-arrow-left"></i> Chọn sự kiện khác</a>
+    @Html.AntiForgeryToken()
+    <div id="root" data-ma-su-kien="@Model.MaSuKien" data-tieu-de="@Model.TieuDe">
+        <div class="eh-card text-center py-5 text-muted">Đang tải trạm check-in...</div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="~/js/checkin-app.js" asp-append-version="true"></script>
+}

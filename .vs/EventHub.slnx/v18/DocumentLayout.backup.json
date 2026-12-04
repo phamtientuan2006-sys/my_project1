@@ -1,182 +1,374 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\baitap\\CongNgheNet\\EventHub\\",
+  "WorkspaceRootPath": "C:\\EventHub\\EventHub\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\controllers\\vecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\vecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\hosocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\hosocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\models\\veviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\veviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\views\\ve\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\ve\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\controllers\\dangkycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\dangkycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\dangkycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\views\\sukien\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\sukien\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\sukiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\sukiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\hoso\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\hoso\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\_managenav.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\_managenav.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\vecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\vecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\registerconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\registerconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\thongkecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\thongkecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\setpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\setpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\nguoithamdu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\nguoithamdu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\phien\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\phien\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\personaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\personaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\resetauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\resetauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\twofactorauthentication.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\twofactorauthentication.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\resendemailconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\resendemailconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\resetpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\resetpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\generaterecoverycodes.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\generaterecoverycodes.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\externallogins.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\externallogins.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\enableauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\enableauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\email.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\email.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\downloadpersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\downloadpersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\disable2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\disable2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\deletepersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\deletepersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\manage\\changepassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\changepassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\loginwithrecoverycode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\loginwithrecoverycode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\loginwith2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\loginwith2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\forgotpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\forgotpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\externallogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\externallogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\confirmemailchange.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\confirmemailchange.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\confirmemail.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\confirmemail.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quanlysukien\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quanlysukien\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\diengia\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\diengia\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quantri\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quantri\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\api\\meapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\api\\meapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\wwwroot\\js\\checkin-app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:wwwroot\\js\\checkin-app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\api\\adminapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\api\\adminapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\api\\controllers\\eventsapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\api\\controllers\\eventsapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\checkincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\checkincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\services\\thongkeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:services\\thongkeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\services\\dangkyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:services\\dangkyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\services\\checkinservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:services\\checkinservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\dangkycuatoiviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\dangkycuatoiviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\quanlysukiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\quanlysukiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\sukienviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\sukienviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\nguoithamduviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\nguoithamduviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\hosoviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\hosoviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\sukien\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\sukien\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quanlysukien\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quanlysukien\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quanlysukien\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quanlysukien\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quanlysukien\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quanlysukien\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\luuanh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\luuanh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quantri\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quantri\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quantri\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quantri\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\quantricontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\quantricontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\quantriviewmodels.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\quantriviewmodels.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\thongke\\tongquan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\thongke\\tongquan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\thongke\\theosukien.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\thongke\\theosukien.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\thongkeviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\thongkeviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\quanlysukien\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\quanlysukien\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\nguoithamdu\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\nguoithamdu\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\nguoithamducontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\nguoithamducontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\veviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\veviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\ve.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\ve.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\phien\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\phien\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\sukien.morong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\sukien.morong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\diengia\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\diengia\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\diengiacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\diengiacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\views\\phien\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\phien\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\phiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\phiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\controllers\\phancongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\phancongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\phienviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\phienviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\diengium.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\diengium.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\dangky.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\dangky.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\_managenav.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\_managenav.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\registerconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\registerconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\setpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\setpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\personaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\personaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\resetauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\resetauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\twofactorauthentication.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\twofactorauthentication.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\resendemailconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\resendemailconfirmation.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\resetpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\resetpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\generaterecoverycodes.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\generaterecoverycodes.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\externallogins.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\externallogins.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\enableauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\enableauthenticator.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\email.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\email.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\downloadpersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\downloadpersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\disable2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\disable2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\deletepersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\deletepersonaldata.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\manage\\changepassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\manage\\changepassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\loginwithrecoverycode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\loginwithrecoverycode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\loginwith2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\loginwith2fa.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\forgotpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\forgotpassword.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\externallogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\externallogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\confirmemailchange.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\confirmemailchange.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\confirmemail.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\confirmemail.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\loginwithrecoverycode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\loginwithrecoverycode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\loginwithrecoverycode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\confirmemail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\confirmemail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\confirmemail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\areas\\identity\\pages\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\areas\\identity\\pages\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:areas\\identity\\pages\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\eventhub.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\eventhub.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:eventhub.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\models\\eventhubcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\models\\eventhubcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:models\\eventhubcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\views\\sukien\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:views\\sukien\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\baitap\\congnghenet\\eventhub\\controllers\\sukiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:controllers\\sukiencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|c:\\eventhub\\eventhub\\sqlquery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{8CA87144-F774-C258-8FE8-36E096B41A44}|EventHub.csproj|solutionrelative:sqlquery1.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -186,541 +378,1203 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAACEAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T04:55:31.81Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 14,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\Ve\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Ve\\Index.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\Ve\\Index.cshtml",
-              "RelativeToolTip": "Views\\Ve\\Index.cshtml",
-              "ViewState": "AgIAABMAAAAAAAAAAAAAwBoAAABAAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanTri\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanTri\\Index.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanTri\\Index.cshtml",
+              "RelativeToolTip": "Views\\QuanTri\\Index.cshtml",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAmwJgAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T04:53:56.134Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "VeController.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Controllers\\VeController.cs",
-              "RelativeDocumentMoniker": "Controllers\\VeController.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Controllers\\VeController.cs",
-              "RelativeToolTip": "Controllers\\VeController.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAowCcAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T03:32:49.165Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "VeViewModel.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Models\\VeViewModel.cs",
-              "RelativeDocumentMoniker": "Models\\VeViewModel.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Models\\VeViewModel.cs",
-              "RelativeToolTip": "Models\\VeViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T03:30:19.507Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T04:13:45.023Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "DangKyController.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Controllers\\DangKyController.cs",
-              "RelativeDocumentMoniker": "Controllers\\DangKyController.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Controllers\\DangKyController.cs",
-              "RelativeToolTip": "Controllers\\DangKyController.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAAAIwFcAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T16:43:15.345Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "_ManageNav.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAiAAAAAAAAAA==",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\HoSo\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\HoSo\\Index.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\HoSo\\Index.cshtml",
+              "RelativeToolTip": "Views\\HoSo\\Index.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAmwFgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-24T15:59:45.927Z"
+              "WhenOpened": "2026-12-02T05:03:06.818Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "RegisterConfirmation.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBMAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:59:42.444Z"
+              "DocumentIndex": 91,
+              "Title": "SQLQuery1.sql ",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\SQLQuery1.sql",
+              "RelativeDocumentMoniker": "SQLQuery1.sql",
+              "ToolTip": "C:\\EventHub\\EventHub\\SQLQuery1.sql",
+              "RelativeToolTip": "SQLQuery1.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-03T04:05:02.585Z",
+              "OwnerCaption": "%2 "
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "SetPassword.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBMAAAAgAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "SuKienController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\SuKienController.cs",
+              "RelativeDocumentMoniker": "Controllers\\SuKienController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\SuKienController.cs",
+              "RelativeToolTip": "Controllers\\SuKienController.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAmwG8AAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:59:25.088Z"
+              "WhenOpened": "2026-11-20T09:24:49.816Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Index.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAAwBUAAAAgAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "HoSoController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\HoSoController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HoSoController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\HoSoController.cs",
+              "RelativeToolTip": "Controllers\\HoSoController.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAmwIUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:59:07.168Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "ResetAuthenticator.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBAAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:59:03.771Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "TwoFactorAuthentication.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAYwA8AAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:59.222Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "ResendEmailConfirmation.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAYwBUAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:58.143Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "ResetPassword.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAYwBQAAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:40.262Z"
+              "WhenOpened": "2026-12-02T05:02:45.349Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "PersonalData.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAuwA4AAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:37.025Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "GenerateRecoveryCodes.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAYwBAAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:35.119Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "ExternalLogins.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAkwBAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:25.716Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "EnableAuthenticator.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAkwBQAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:24.967Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "Email.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBQAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:58:21.087Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "DownloadPersonalData.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAkwBMAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:57:57.207Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Disable2fa.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAkwA8AAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:57:45.912Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "DeletePersonalData.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAlwBAAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:57:38.598Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "ChangePassword.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAtwBAAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:57:31.692Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "Logout.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAtwBAAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:57:23.818Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "LoginWithRecoveryCode.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAtwBEAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:57:12.365Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "LoginWith2fa.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAtwBIAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:57:05.269Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "Login.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAD4vxYAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:53:49.097Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "ForgotPassword.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAD4vxQAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:53:38.953Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "ExternalLogin.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAD4vxkAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:53:33.02Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ConfirmEmailChange.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAD4vxAAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:53:27.113Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "ConfirmEmail.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAD4vxQAAAA1AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:53:01.408Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanLySuKien\\Index.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\Index.cshtml",
+              "RelativeToolTip": "Views\\QuanLySuKien\\Index.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAmwKMAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-24T15:51:50.85Z"
+              "WhenOpened": "2026-11-26T05:16:50.785Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "Logout.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Logout.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Logout.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-24T15:51:42.181Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "LoginWithRecoveryCode.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-24T15:51:37.15Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "ForgotPassword.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-24T15:51:30.43Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "ConfirmEmail.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-24T15:51:16.44Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 39,
-              "Title": "AccessDenied.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-24T15:51:14.296Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "EventHub.csproj",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\EventHub.csproj",
-              "RelativeDocumentMoniker": "EventHub.csproj",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\EventHub.csproj",
-              "RelativeToolTip": "EventHub.csproj",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-24T15:45:22.721Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Register.cshtml.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAmwLQAAAA4AAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "DangKyController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\DangKyController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DangKyController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\DangKyController.cs",
+              "RelativeToolTip": "Controllers\\DangKyController.cs",
+              "ViewState": "AgIAAHwAAAAAAAAAAAAmwJQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T15:02:22.959Z"
+              "WhenOpened": "2026-11-24T16:43:15.345Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\EventHub\\EventHub\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAB2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-03T14:28:17.273Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "SeedData.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Data\\SeedData.cs",
-              "RelativeDocumentMoniker": "Data\\SeedData.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Data\\SeedData.cs",
-              "RelativeToolTip": "Data\\SeedData.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAYwCEAAABQAAAAAAAAAA==",
+              "Title": "ThongKeController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\ThongKeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ThongKeController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\ThongKeController.cs",
+              "RelativeToolTip": "Controllers\\ThongKeController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T12:23:13.993Z"
+              "WhenOpened": "2026-12-02T03:50:59.577Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\DienGia\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\DienGia\\Index.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\DienGia\\Index.cshtml",
+              "RelativeToolTip": "Views\\DienGia\\Index.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAmwEgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:31:37.745Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\SuKien\\Details.cshtml",
-              "RelativeDocumentMoniker": "Views\\SuKien\\Details.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\SuKien\\Details.cshtml",
-              "RelativeToolTip": "Views\\SuKien\\Details.cshtml",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAQwC8AAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-20T16:43:30.85Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\SuKien\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\SuKien\\Index.cshtml",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Views\\SuKien\\Index.cshtml",
-              "RelativeToolTip": "Views\\SuKien\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA+AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-20T16:42:56.942Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
-              "Title": "SuKienController.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Controllers\\SuKienController.cs",
-              "RelativeDocumentMoniker": "Controllers\\SuKienController.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Controllers\\SuKienController.cs",
-              "RelativeToolTip": "Controllers\\SuKienController.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAowCAAAAAtAAAAAAAAAA==",
+              "Title": "VeController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\VeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\VeController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\VeController.cs",
+              "RelativeToolTip": "Controllers\\VeController.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAnwFAAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T09:24:49.816Z"
+              "WhenOpened": "2026-11-25T03:32:49.165Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\NguoiThamDu\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\NguoiThamDu\\Index.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\NguoiThamDu\\Index.cshtml",
+              "RelativeToolTip": "Views\\NguoiThamDu\\Index.cshtml",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAmwIcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T15:44:20.457Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAmwFkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T15:51:50.85Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAmwGAAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-25T04:55:31.81Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\Phien\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Phien\\Edit.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\Phien\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Phien\\Edit.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAkwBAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:31:15.677Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Register.cshtml",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAmwE4AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-03T04:25:18.327Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\site.js",
+              "ToolTip": "C:\\EventHub\\EventHub\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-02T15:09:58.766Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ThongKeService.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Services\\ThongKeService.cs",
+              "RelativeDocumentMoniker": "Services\\ThongKeService.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Services\\ThongKeService.cs",
+              "RelativeToolTip": "Services\\ThongKeService.cs",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAwJEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:55:42.923Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "EventsApiController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\Api\\Controllers\\EventsApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Api\\Controllers\\EventsApiController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\Api\\Controllers\\EventsApiController.cs",
+              "RelativeToolTip": "Controllers\\Api\\Controllers\\EventsApiController.cs",
+              "ViewState": "AgIAAHwAAAAAAAAAAAAAwKAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T15:06:31.752Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MeApiController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\Api\\MeApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Api\\MeApiController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\Api\\MeApiController.cs",
+              "RelativeToolTip": "Controllers\\Api\\MeApiController.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAwD0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T15:07:03Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "checkin-app.js",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\wwwroot\\js\\checkin-app.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\checkin-app.js",
+              "ToolTip": "C:\\EventHub\\EventHub\\wwwroot\\js\\checkin-app.js",
+              "RelativeToolTip": "wwwroot\\js\\checkin-app.js",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAcwKEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-02T15:10:33.41Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DangKyService.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Services\\DangKyService.cs",
+              "RelativeDocumentMoniker": "Services\\DangKyService.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Services\\DangKyService.cs",
+              "RelativeToolTip": "Services\\DangKyService.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAwFIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:55:07.218Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AdminApiController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\Api\\AdminApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Api\\AdminApiController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\Api\\AdminApiController.cs",
+              "RelativeToolTip": "Controllers\\Api\\AdminApiController.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAAwD8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T15:07:28.984Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CheckInService.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Services\\CheckInService.cs",
+              "RelativeDocumentMoniker": "Services\\CheckInService.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Services\\CheckInService.cs",
+              "RelativeToolTip": "Services\\CheckInService.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAAwFcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:54:44.408Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "DangKyCuaToiViewModels.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\DangKyCuaToiViewModels.cs",
+              "RelativeDocumentMoniker": "Models\\DangKyCuaToiViewModels.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\DangKyCuaToiViewModels.cs",
+              "RelativeToolTip": "Models\\DangKyCuaToiViewModels.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAxwDcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T05:21:01.174Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "HoSoViewModel.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\HoSoViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\HoSoViewModel.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\HoSoViewModel.cs",
+              "RelativeToolTip": "Models\\HoSoViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T05:02:22.731Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "LuuAnh.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\LuuAnh.cs",
+              "RelativeDocumentMoniker": "Models\\LuuAnh.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\LuuAnh.cs",
+              "RelativeToolTip": "Models\\LuuAnh.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T04:43:39.677Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanTri\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanTri\\Edit.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanTri\\Edit.cshtml",
+              "RelativeToolTip": "Views\\QuanTri\\Edit.cshtml",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAwEgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T04:16:13.344Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanTri\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanTri\\Create.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanTri\\Create.cshtml",
+              "RelativeToolTip": "Views\\QuanTri\\Create.cshtml",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAwDIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T04:14:11.282Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "QuanTriController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\QuanTriController.cs",
+              "RelativeDocumentMoniker": "Controllers\\QuanTriController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\QuanTriController.cs",
+              "RelativeToolTip": "Controllers\\QuanTriController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAwwC0AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T04:13:08.872Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "QuanTriViewModels.cs.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\QuanTriViewModels.cs.cs",
+              "RelativeDocumentMoniker": "Models\\QuanTriViewModels.cs.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\QuanTriViewModels.cs.cs",
+              "RelativeToolTip": "Models\\QuanTriViewModels.cs.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAwEwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T04:12:07.97Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "TongQuan.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\ThongKe\\TongQuan.cshtml",
+              "RelativeDocumentMoniker": "Views\\ThongKe\\TongQuan.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\ThongKe\\TongQuan.cshtml",
+              "RelativeToolTip": "Views\\ThongKe\\TongQuan.cshtml",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAwHYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T03:51:49.77Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "TheoSuKien.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\ThongKe\\TheoSuKien.cshtml",
+              "RelativeDocumentMoniker": "Views\\ThongKe\\TheoSuKien.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\ThongKe\\TheoSuKien.cshtml",
+              "RelativeToolTip": "Views\\ThongKe\\TheoSuKien.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAAwH4AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T03:51:30.545Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 41,
-              "Title": "EventHubContext.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Models\\EventHubContext.cs",
-              "RelativeDocumentMoniker": "Models\\EventHubContext.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Models\\EventHubContext.cs",
-              "RelativeToolTip": "Models\\EventHubContext.cs",
-              "ViewState": "AgIAAKoAAAAAAAAAAAAmwA4BAAAAAAAAAAAAAA==",
+              "Title": "ThongKeViewModels.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\ThongKeViewModels.cs",
+              "RelativeDocumentMoniker": "Models\\ThongKeViewModels.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\ThongKeViewModels.cs",
+              "RelativeToolTip": "Models\\ThongKeViewModels.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAxwC8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T09:12:55.336Z"
+              "WhenOpened": "2026-12-02T03:50:33.365Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\NguoiThamDu\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "Views\\NguoiThamDu\\ChiTiet.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\NguoiThamDu\\ChiTiet.cshtml",
+              "RelativeToolTip": "Views\\NguoiThamDu\\ChiTiet.cshtml",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAwEQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T15:44:41.566Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "NguoiThamDuViewModels.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\NguoiThamDuViewModels.cs",
+              "RelativeDocumentMoniker": "Models\\NguoiThamDuViewModels.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\NguoiThamDuViewModels.cs",
+              "RelativeToolTip": "Models\\NguoiThamDuViewModels.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAuwCQAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T15:43:48.228Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "NguoiThamDuController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\NguoiThamDuController.cs",
+              "RelativeDocumentMoniker": "Controllers\\NguoiThamDuController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\NguoiThamDuController.cs",
+              "RelativeToolTip": "Controllers\\NguoiThamDuController.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAmwEUAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T15:42:39.353Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Ve.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\Ve.cs",
+              "RelativeDocumentMoniker": "Models\\Ve.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\Ve.cs",
+              "RelativeToolTip": "Models\\Ve.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwBgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T14:14:51.122Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "SuKien.MoRong.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\SuKien.MoRong.cs",
+              "RelativeDocumentMoniker": "Models\\SuKien.MoRong.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\SuKien.MoRong.cs",
+              "RelativeToolTip": "Models\\SuKien.MoRong.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAgwCcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T03:55:22.834Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\DienGia\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\DienGia\\Create.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\DienGia\\Create.cshtml",
+              "RelativeToolTip": "Views\\DienGia\\Create.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAkwCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:32:08.178Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "_Form.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\Phien\\_Form.cshtml",
+              "RelativeDocumentMoniker": "Views\\Phien\\_Form.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\Phien\\_Form.cshtml",
+              "RelativeToolTip": "Views\\Phien\\_Form.cshtml",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAkwDkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:30:21.724Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\Phien\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Phien\\Create.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\Phien\\Create.cshtml",
+              "RelativeToolTip": "Views\\Phien\\Create.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAkwBAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:29:22.873Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanLySuKien\\ChiTiet.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\ChiTiet.cshtml",
+              "RelativeToolTip": "Views\\QuanLySuKien\\ChiTiet.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T14:28:06.713Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "DienGiaController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\DienGiaController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DienGiaController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\DienGiaController.cs",
+              "RelativeToolTip": "Controllers\\DienGiaController.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwA4AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:27:15.089Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "PhanCongController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\PhanCongController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PhanCongController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\PhanCongController.cs",
+              "RelativeToolTip": "Controllers\\PhanCongController.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAQwGcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:26:39.854Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "PhienController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\PhienController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PhienController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\PhienController.cs",
+              "RelativeToolTip": "Controllers\\PhienController.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAADwvz4AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:26:08.874Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "PhienViewModels.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\PhienViewModels.cs",
+              "RelativeDocumentMoniker": "Models\\PhienViewModels.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\PhienViewModels.cs",
+              "RelativeToolTip": "Models\\PhienViewModels.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAzwEcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:02:06.629Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanLySuKien\\Edit.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\Edit.cshtml",
+              "RelativeToolTip": "Views\\QuanLySuKien\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-26T05:19:11.359Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 33,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\baitap\\CongNgheNet\\EventHub\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\baitap\\CongNgheNet\\EventHub\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanLySuKien\\Create.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\Create.cshtml",
+              "RelativeToolTip": "Views\\QuanLySuKien\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-26T05:18:49.232Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "_Form.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\_Form.cshtml",
+              "RelativeDocumentMoniker": "Views\\QuanLySuKien\\_Form.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\QuanLySuKien\\_Form.cshtml",
+              "RelativeToolTip": "Views\\QuanLySuKien\\_Form.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAwEAAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-26T05:18:14.666Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "QuanLySuKienController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\QuanLySuKienController.cs",
+              "RelativeDocumentMoniker": "Controllers\\QuanLySuKienController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\QuanLySuKienController.cs",
+              "RelativeToolTip": "Controllers\\QuanLySuKienController.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAjwE8AAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-19T16:04:59.885Z"
+              "WhenOpened": "2026-11-26T05:16:23.763Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "SuKienViewModels.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\SuKienViewModels.cs",
+              "RelativeDocumentMoniker": "Models\\SuKienViewModels.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\SuKienViewModels.cs",
+              "RelativeToolTip": "Models\\SuKienViewModels.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAFQAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T05:15:00.798Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "DienGium.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\DienGium.cs",
+              "RelativeDocumentMoniker": "Models\\DienGium.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\DienGium.cs",
+              "RelativeToolTip": "Models\\DienGium.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T04:52:35.162Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "DangKy.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\DangKy.cs",
+              "RelativeDocumentMoniker": "Models\\DangKy.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\DangKy.cs",
+              "RelativeToolTip": "Models\\DangKy.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T04:52:33.82Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T04:52:18.854Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CheckInController.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Controllers\\CheckInController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CheckInController.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Controllers\\CheckInController.cs",
+              "RelativeToolTip": "Controllers\\CheckInController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAtwEAAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T20:35:25.657Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "VeViewModel.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\VeViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\VeViewModel.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\VeViewModel.cs",
+              "RelativeToolTip": "Models\\VeViewModel.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAADwvwsAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T03:30:19.507Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "_ManageNav.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T15:59:45.927Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "RegisterConfirmation.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBMAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:59:42.444Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "SetPassword.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBMAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:59:25.088Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAwBUAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:59:07.168Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "ResetAuthenticator.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:59:03.771Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "TwoFactorAuthentication.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAYwA8AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:59.222Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "ResendEmailConfirmation.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwBUAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:58.143Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "ResetPassword.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAYwBQAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:40.262Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "PersonalData.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAuwA4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:37.025Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "GenerateRecoveryCodes.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAYwBAAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:35.119Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "ExternalLogins.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAkwBAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:25.716Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "EnableAuthenticator.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAkwBQAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:24.967Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "Email.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBQAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:58:21.087Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "DownloadPersonalData.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAkwBMAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:57:57.207Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "Disable2fa.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAkwA8AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:57:45.912Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "DeletePersonalData.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAlwBAAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:57:38.598Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "ChangePassword.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAtwBAAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:57:31.692Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "Logout.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAtwBAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:57:23.818Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "LoginWithRecoveryCode.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAtwBEAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:57:12.365Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "LoginWith2fa.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAtwBIAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:57:05.269Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAD4vxYAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:53:49.097Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "ForgotPassword.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAD4vxQAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:53:38.953Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "ExternalLogin.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAD4vxkAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:53:33.02Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "ConfirmEmailChange.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAD4vxAAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:53:27.113Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "ConfirmEmail.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAD4vxQAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:53:01.408Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "Logout.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Logout.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Logout.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Logout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T15:51:42.181Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "LoginWithRecoveryCode.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T15:51:37.15Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T15:51:30.43Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "ConfirmEmail.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T15:51:16.44Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "AccessDenied.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T15:51:14.296Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "EventHub.csproj",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\EventHub.csproj",
+              "RelativeDocumentMoniker": "EventHub.csproj",
+              "ToolTip": "C:\\EventHub\\EventHub\\EventHub.csproj",
+              "RelativeToolTip": "EventHub.csproj",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-24T15:45:22.721Z",
+              "OwnerCaption": "EventHub.csproj"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Register.cshtml.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeDocumentMoniker": "Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeToolTip": "Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAjwIgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T15:02:22.959Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Views\\SuKien\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\SuKien\\Details.cshtml",
+              "ToolTip": "C:\\EventHub\\EventHub\\Views\\SuKien\\Details.cshtml",
+              "RelativeToolTip": "Views\\SuKien\\Details.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-20T16:43:30.85Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "EventHubContext.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Models\\EventHubContext.cs",
+              "RelativeDocumentMoniker": "Models\\EventHubContext.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Models\\EventHubContext.cs",
+              "RelativeToolTip": "Models\\EventHubContext.cs",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAmwA4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T09:12:55.336Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\EventHub\\EventHub\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\EventHub\\EventHub\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAwCgAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T16:04:59.885Z",
+              "OwnerCaption": "%2"
             }
           ]
         }

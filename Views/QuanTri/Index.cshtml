@@ -1,0 +1,167 @@
+@model EventHub.Models.DanhSachTaiKhoanViewModel
+@using EventHub.Models
+@using EventHub.Controllers
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Quản trị tài khoản";
+    var adminId = ViewBag.AdminId as string;
+    var dsVaiTro = (List<SelectListItem>)ViewBag.DsVaiTro;
+
+    string ChuCai(string? hoTen)
+    {
+        if (string.IsNullOrWhiteSpace(hoTen)) return "?";
+        var tu = hoTen.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return tu[^1].Substring(0, 1).ToUpper();
+    }
+
+    string LopVaiTro(string? ten) => ten switch
+    {
+        "QuanTriVien" => "is-admin",
+        "BanToChuc" => "is-org",
+        "NhanVienCheckIn" => "is-staff",
+        _ => "is-user"
+    };
+}
+
+<div class="container-fluid ql-wrap">
+    <header class="dg-head">
+        <div>
+            <span class="hm-eyebrow">Quản trị hệ thống</span>
+            <h1 class="ci-title">Quản trị tài khoản</h1>
+            <p class="ci-sub">Tạo, chỉnh sửa, phân quyền, khóa và mở khóa tài khoản người dùng.</p>
+        </div>
+        <a asp-action="Create" class="dg-add"><i class="bi bi-person-plus"></i> Tạo tài khoản</a>
+    </header>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+    @if (TempData["Loi"] != null)
+    {
+        <div class="ql-error" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Loi"]</div>
+    }
+
+    <form method="get" asp-action="Index" class="nt-filter">
+        <div class="nt-filter-search">
+            <label for="tuKhoa" class="visually-hidden">Từ khóa</label>
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" class="form-control border-start-0 ps-0" placeholder="Tìm theo họ tên hoặc email..." />
+            </div>
+        </div>
+        <div class="nt-filter-status">
+            <label for="vaiTro" class="visually-hidden">Vai trò</label>
+            <select id="vaiTro" name="vaiTro" class="form-select">
+                <option value="">Tất cả vai trò</option>
+                @foreach (var v in dsVaiTro)
+                {
+                    <option value="@v.Value" selected="@v.Selected">@v.Text</option>
+                }
+            </select>
+        </div>
+        <div class="nt-filter-status">
+            <label for="trangThai" class="visually-hidden">Trạng thái</label>
+            <select id="trangThai" name="trangThai" class="form-select">
+                <option value="" selected="@(string.IsNullOrEmpty(Model.TrangThai))">Mọi trạng thái</option>
+                <option value="HoatDong" selected="@(Model.TrangThai == "HoatDong")">Đang hoạt động</option>
+                <option value="BiKhoa" selected="@(Model.TrangThai == "BiKhoa")">Bị khóa</option>
+            </select>
+        </div>
+        <div class="nt-filter-actions">
+            <button type="submit" class="dg-add nt-btn"><i class="bi bi-funnel"></i> Lọc</button>
+            <a asp-action="Index" class="nt-ghost">Đặt lại</a>
+        </div>
+    </form>
+
+    @if (!Model.Dong.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true"><i class="bi bi-people"></i></div>
+            <h2>Không có tài khoản phù hợp</h2>
+            <p>Thử đổi từ khóa hoặc bộ lọc, hoặc tạo tài khoản mới.</p>
+            <a asp-action="Create" class="dg-add mt-3">Tạo tài khoản</a>
+        </div>
+    }
+    else
+    {
+        <div class="dg-panel table-responsive">
+            <table class="dg-table tk-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Người dùng</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">SĐT</th>
+                        <th scope="col">Vai trò</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col">Ngày tạo</th>
+                        <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.Dong)
+                    {
+                        <tr>
+                            <td>
+                                <div class="dg-person">
+                                    <span class="dg-avatar" aria-hidden="true">@ChuCai(t.HoTen)</span>
+                                    <span class="dg-name">@t.HoTen</span>
+                                </div>
+                            </td>
+                            <td>@t.Email</td>
+                            <td>@(string.IsNullOrWhiteSpace(t.SoDienThoai) ? "—" : t.SoDienThoai)</td>
+                            <td><span class="tk-role @LopVaiTro(t.TenVaiTro)">@QuanTriController.NhanVaiTro(t.TenVaiTro)</span></td>
+                            <td>
+                                @if (t.BiKhoa)
+                                {
+                                    <span class="ql-st is-DaHuy">Bị khóa</span>
+                                }
+                                else
+                                {
+                                    <span class="ql-st is-DangMo">Hoạt động</span>
+                                }
+                            </td>
+                            <td class="ql-nowrap">@ThoiGianHelper.Gio(t.NgayTao)</td>
+                            <td>
+                                <div class="ql-actions tk-actions">
+                                    <a asp-action="Edit" asp-route-id="@t.MaNguoiDung" class="ql-btn is-edit">
+                                        <i class="bi bi-pencil"></i> Sửa
+                                    </a>
+                                    @if (t.MaNguoiDung != adminId)
+                                    {
+                                        <form asp-action="KhoaMo" method="post" class="d-inline"
+                                              onsubmit="return confirm('@(t.BiKhoa ? "Mở khóa tài khoản này?" : "Khóa tài khoản này? Người dùng sẽ không đăng nhập được.")');">
+                                            <input type="hidden" name="maNguoiDung" value="@t.MaNguoiDung" />
+                                            <input type="hidden" name="khoa" value="@((!t.BiKhoa).ToString().ToLower())" />
+                                            <button type="submit" class="ql-btn @(t.BiKhoa ? "is-go" : "is-danger")">
+                                                <i class="bi @(t.BiKhoa ? "bi-unlock" : "bi-lock")"></i> @(t.BiKhoa ? "Mở khóa" : "Khóa")
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="nt-pager" aria-label="Phân trang">
+            <span class="nt-count">@Model.TongSoDong tài khoản &middot; Trang @Model.Trang / @Model.TongTrang</span>
+            <div class="nt-pager-btns">
+                @if (Model.Trang > 1)
+                {
+                    <a class="nt-ghost" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa"
+                       asp-route-vaiTro="@Model.VaiTro" asp-route-trangThai="@Model.TrangThai"
+                       asp-route-trang="@(Model.Trang - 1)">&laquo; Trước</a>
+                }
+                @if (Model.Trang < Model.TongTrang)
+                {
+                    <a class="nt-ghost" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa"
+                       asp-route-vaiTro="@Model.VaiTro" asp-route-trangThai="@Model.TrangThai"
+                       asp-route-trang="@(Model.Trang + 1)">Sau &raquo;</a>
+                }
+            </div>
+        </nav>
+    }
+</div>

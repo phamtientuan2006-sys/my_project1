@@ -1,8 +1,312 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model EventHub.Models.HomeIndexViewModel
+@using EventHub.Models
+@{
+    ViewData["Title"] = "Trang chủ - Nền tảng quản lý & đặt vé sự kiện";
+    var spotlight = Model.SuKienNoiBat.FirstOrDefault();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hm-hero">
+    <div class="container hm-hero-inner">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7">
+                <div class="hm-badge">
+                    <span class="hm-badge-dot" aria-hidden="true"></span>
+                    <span>Nền tảng sự kiện &amp; hội thảo chuyên nghiệp</span>
+                </div>
+
+                <h1 class="hm-hero-title">
+                    Khám phá, kết nối &amp; trải nghiệm <span>sự kiện đỉnh cao</span>
+                </h1>
+
+                <p class="hm-hero-sub">
+                    Tìm kiếm hội thảo, workshop và sự kiện công nghệ nổi bật. Đăng ký trực tuyến chỉ trong vài giây, nhận vé QR điện tử tức thì và check-in siêu tốc tại cổng.
+                </p>
+
+                <form method="get" asp-controller="SuKien" asp-action="Index" class="hm-search" role="search">
+                    <div class="hm-search-input">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <label for="hmKeyword" class="visually-hidden">Tìm kiếm sự kiện</label>
+                        <input id="hmKeyword" type="text" name="tuKhoa" placeholder="Tìm tên sự kiện, hội thảo hoặc địa điểm..." />
+                    </div>
+                    <div class="hm-search-sep d-none d-md-block"></div>
+                    <label for="hmTopic" class="visually-hidden">Chủ đề</label>
+                    <select id="hmTopic" name="maChuDe" class="form-select hm-search-select">
+                        <option value="">Tất cả chủ đề</option>
+                        @foreach (var cd in Model.ChuDes)
+                        {
+                            <option value="@cd.MaChuDe">@cd.TenChuDe</option>
+                        }
+                    </select>
+                    <button type="submit" class="hm-search-btn">
+                        <i class="bi bi-arrow-right-circle me-1"></i> Khám phá
+                    </button>
+                </form>
+
+                <div class="hm-float-badges">
+                    <span class="hm-mini-glass"><i class="bi bi-qr-code-scan text-info"></i> Vé QR điện tử tức thì</span>
+                    <span class="hm-mini-glass"><i class="bi bi-lightning-charge text-warning"></i> Check-in &lt; 2 giây</span>
+                    <span class="hm-mini-glass"><i class="bi bi-shield-check text-success"></i> Miễn phí tạo tài khoản</span>
+                </div>
+
+                <div class="hm-stats">
+                    <div>
+                        <div class="hm-stat-num">@Model.TongSuKien+</div>
+                        <div class="hm-stat-label">Sự kiện công bố</div>
+                    </div>
+                    <div>
+                        <div class="hm-stat-num">@Model.TongDangKy+</div>
+                        <div class="hm-stat-label">Lượt đăng ký vé</div>
+                    </div>
+                    <div>
+                        <div class="hm-stat-num">@Model.TongDienGia+</div>
+                        <div class="hm-stat-label">Diễn giả khách mời</div>
+                    </div>
+                    <div>
+                        <div class="hm-stat-num">@Model.TongChuDe</div>
+                        <div class="hm-stat-label">Chủ đề chuyên sâu</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 hm-hero-visual">
+                @if (spotlight != null)
+                {
+                    Model.SoChoMap.TryGetValue(spotlight.MaSuKien, out var spotCho);
+                    <div class="hm-showcase-card">
+                        @if (!string.IsNullOrWhiteSpace(spotlight.AnhBia))
+                        {
+                            <img src="@spotlight.AnhBia" alt="@spotlight.TieuDe" class="hm-showcase-img" />
+                        }
+                        else
+                        {
+                            <div class="hm-showcase-placeholder">
+                                <div>
+                                    <div class="fs-1 fw-bold">@spotlight.ThoiGianBatDau.ToString("dd/MM")</div>
+                                    <div class="small text-uppercase opacity-75">Sự kiện nổi bật</div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="hm-showcase-meta">
+                            <span class="hm-showcase-pill">
+                                <i class="bi bi-stars me-1"></i> Sự kiện tiêu điểm
+                            </span>
+                            @if (!string.IsNullOrWhiteSpace(spotlight.MaChuDeNavigation?.TenChuDe))
+                            {
+                                <span class="badge bg-light text-dark">@spotlight.MaChuDeNavigation.TenChuDe</span>
+                            }
+                        </div>
+
+                        <h2 class="hm-showcase-title">@spotlight.TieuDe</h2>
+                        <div class="hm-showcase-info">
+                            <span><i class="bi bi-calendar3 me-1"></i> @spotlight.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")</span>
+                            <span><i class="bi bi-geo-alt me-1"></i> @(spotlight.DiaDiem ?? "Đang cập nhật")</span>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            @if (spotCho != null)
+                            {
+                                <span class="small text-info fw-semibold">
+                                    Còn @(spotCho.SoChoConLai ?? 0) / @spotCho.SucChua chỗ
+                                </span>
+                            }
+                            <a asp-controller="SuKien" asp-action="Details" asp-route-id="@spotlight.MaSuKien"
+                               class="eh-btn-primary ms-auto">
+                                Xem chi tiết <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="hm-showcase-card text-center py-5">
+                        <i class="bi bi-calendar2-event fs-1 text-info mb-3 d-block"></i>
+                        <h2 class="hm-showcase-title">Sẵn sàng cho sự kiện tiếp theo?</h2>
+                        <p class="text-light opacity-75 mb-4">Khám phá các hội thảo, workshop và sự kiện đang mở đăng ký trên EventHub.</p>
+                        <a asp-controller="SuKien" asp-action="Index" class="eh-btn-primary">Xem tất cả sự kiện</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model.ChuDes.Any())
+{
+    <div class="hm-topics-bar">
+        <div class="container">
+            <div class="hm-topics-scroll">
+                <a asp-controller="SuKien" asp-action="Index" class="hm-topic-chip is-active">
+                    <i class="bi bi-grid"></i> Tất cả chủ đề
+                </a>
+                @foreach (var cd in Model.ChuDes)
+                {
+                    <a asp-controller="SuKien" asp-action="Index" asp-route-maChuDe="@cd.MaChuDe" class="hm-topic-chip">
+                        <i class="bi bi-tag"></i> @cd.TenChuDe
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<section class="hm-sec">
+    <div class="container">
+        <div class="hm-sec-head">
+            <div>
+                <span class="hm-eyebrow">Nổi bật &amp; Sắp diễn ra</span>
+                <h2 class="hm-sec-title">Sự kiện đáng chú ý</h2>
+                <p class="hm-sec-sub">Đừng bỏ lỡ những hội thảo chuyên ngành và sự kiện cộng đồng đang thu hút nhiều người tham dự nhất.</p>
+            </div>
+            <a asp-controller="SuKien" asp-action="Index" class="nt-ghost">
+                Xem tất cả sự kiện <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        @if (!Model.SuKienNoiBat.Any())
+        {
+            <div class="ci-empty">
+                <div class="ci-empty-icon"><i class="bi bi-calendar-x"></i></div>
+                <h2>Hiện chưa có sự kiện nào được công bố</h2>
+                <p>Các sự kiện mới sẽ sớm được cập nhật tại đây. Vui lòng quay lại sau!</p>
+            </div>
+        }
+        else
+        {
+            <div class="sk-grid">
+                @foreach (var item in Model.SuKienNoiBat)
+                {
+                    Model.SoChoMap.TryGetValue(item.MaSuKien, out var cho);
+                    var conLai = cho?.SoChoConLai ?? item.SucChua;
+                    <article class="sk-card">
+                        <div class="sk-cover-wrap">
+                            @if (!string.IsNullOrWhiteSpace(item.AnhBia))
+                            {
+                                <img src="@item.AnhBia" class="sk-cover" alt="@item.TieuDe" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="sk-cover sk-cover-empty" aria-hidden="true">
+                                    <span class="sk-cover-day">@item.ThoiGianBatDau.ToString("dd")</span>
+                                    <span class="sk-cover-month">Tháng @item.ThoiGianBatDau.Month</span>
+                                </div>
+                            }
+                            <div class="sk-date-float" aria-hidden="true">
+                                <strong>@item.ThoiGianBatDau.ToString("dd")</strong>
+                                <span>Th@(item.ThoiGianBatDau.Month)</span>
+                            </div>
+                            <span class="ql-st is-@item.TrangThai sk-status-float">@ThoiGianHelper.NhanSuKien(item.TrangThai)</span>
+                        </div>
+
+                        <div class="sk-body">
+                            <div class="sk-tags">
+                                @if (!string.IsNullOrWhiteSpace(item.MaChuDeNavigation?.TenChuDe))
+                                {
+                                    <span class="sk-topic">@item.MaChuDeNavigation.TenChuDe</span>
+                                }
+                            </div>
+
+                            <h3 class="sk-title">@item.TieuDe</h3>
+
+                            <div class="sk-meta-list">
+                                <div class="sk-meta-item">
+                                    <i class="bi bi-clock"></i>
+                                    <span>@item.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")</span>
+                                </div>
+                                <div class="sk-meta-item">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>@(item.DiaDiem ?? "Đang cập nhật")</span>
+                                </div>
+                            </div>
+
+                            <div class="sk-foot">
+                                <span class="sk-seats @(conLai <= 0 ? "is-full" : "")">
+                                    @if (conLai > 0)
+                                    {
+                                        <span>Còn <strong>@conLai</strong> chỗ</span>
+                                    }
+                                    else
+                                    {
+                                        <strong>Đã hết chỗ</strong>
+                                    }
+                                </span>
+                                <a asp-controller="SuKien" asp-action="Details" asp-route-id="@item.MaSuKien" class="sk-link">
+                                    Chi tiết <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<section class="hm-sec hm-sec-alt">
+    <div class="container">
+        <div class="hm-sec-head">
+            <div>
+                <span class="hm-eyebrow">Quy trình khép kín</span>
+                <h2 class="hm-sec-title">Trải nghiệm sự kiện chuẩn chuyên nghiệp</h2>
+                <p class="hm-sec-sub">Từ lúc khám phá chương trình đến check-in tại cổng, mọi thao tác đều nhanh chóng và minh bạch.</p>
+            </div>
+        </div>
+
+        <div class="hm-feat-grid">
+            <article class="hm-feat-card">
+                <div class="hm-feat-ico"><i class="bi bi-search"></i></div>
+                <h3>1. Khám phá &amp; Chọn phiên</h3>
+                <p>Lọc sự kiện theo chủ đề, xem trước lịch trình từng phiên hội thảo và dàn diễn giả tham gia.</p>
+            </article>
+            <article class="hm-feat-card">
+                <div class="hm-feat-ico"><i class="bi bi-qr-code-scan"></i></div>
+                <h3>2. Nhận vé QR tức thì</h3>
+                <p>Đăng ký một chạm để nhận vé điện tử kèm mã QR định danh riêng, lưu và tải ảnh vé dễ dàng.</p>
+            </article>
+            <article class="hm-feat-card">
+                <div class="hm-feat-ico"><i class="bi bi-lightning-charge"></i></div>
+                <h3>3. Check-in siêu tốc</h3>
+                <p>Nhân viên quét mã QR trực tiếp bằng camera tại cổng hoặc tra cứu nhanh chỉ trong 2 giây.</p>
+            </article>
+            <article class="hm-feat-card">
+                <div class="hm-feat-ico"><i class="bi bi-graph-up-arrow"></i></div>
+                <h3>4. Thống kê thời gian thực</h3>
+                <p>Ban tổ chức theo dõi tỷ lệ lấp đầy, số lượt check-in theo giờ và xuất danh sách CSV tức thì.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="hm-sec">
+    <div class="container">
+        <div class="hm-cta">
+            <div>
+                <h2>Sẵn sàng tham gia hoặc tổ chức sự kiện cùng EventHub?</h2>
+                <p>Quản lý toàn bộ vòng đời sự kiện từ tạo trang, quản lý diễn giả, phát hành vé đến check-in và báo cáo.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                @if (User.IsInRole("BanToChuc") || User.IsInRole("QuanTriVien"))
+                {
+                    <a asp-controller="QuanLySuKien" asp-action="Create" class="eh-btn-primary px-4 py-2">
+                        <i class="bi bi-plus-circle"></i> Tạo sự kiện mới
+                    </a>
+                }
+                else if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="SuKien" asp-action="Index" class="eh-btn-primary px-4 py-2">
+                        <i class="bi bi-compass"></i> Khám phá sự kiện
+                    </a>
+                }
+                else
+                {
+                    <a asp-area="Identity" asp-page="/Account/Register" class="eh-btn-primary px-4 py-2">
+                        <i class="bi bi-person-plus"></i> Đăng ký miễn phí
+                    </a>
+                    <a asp-controller="SuKien" asp-action="Index" class="eh-btn-ghost px-4 py-2">
+                        Xem sự kiện
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

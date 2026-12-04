@@ -1,0 +1,82 @@
+@model List<EventHub.Models.ChuDeDongViewModel>
+@{
+    ViewData["Title"] = "Quản lý chủ đề";
+}
+
+<div class="container dg-wrap">
+    <header class="dg-head">
+        <div>
+            <span class="hm-eyebrow">Phân loại sự kiện</span>
+            <h1 class="ci-title">Chủ đề sự kiện</h1>
+            <p class="ci-sub">Tạo và quản lý các chủ đề để phân loại sự kiện, hội thảo trên hệ thống.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="QuanLySuKien" asp-action="Index" class="nt-ghost">
+                <i class="bi bi-kanban"></i> Quản lý sự kiện
+            </a>
+            <a asp-action="Create" class="dg-add">
+                <i class="bi bi-plus-circle"></i> Thêm chủ đề
+            </a>
+        </div>
+    </header>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+    @if (TempData["Loi"] != null)
+    {
+        <div class="ql-error" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Loi"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon"><i class="bi bi-tags"></i></div>
+            <h2>Chưa có chủ đề nào</h2>
+            <p>Thêm chủ đề đầu tiên để có thể chọn khi tạo sự kiện mới.</p>
+            <a asp-action="Create" class="dg-add mt-3">Thêm chủ đề</a>
+        </div>
+    }
+    else
+    {
+        <div class="dg-panel table-responsive">
+            <table class="dg-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Tên chủ đề</th>
+                        <th scope="col">Mô tả</th>
+                        <th scope="col" class="text-end">Số sự kiện</th>
+                        <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cd in Model)
+                    {
+                        <tr>
+                            <td class="nt-name">
+                                <span class="sk-topic">@cd.TenChuDe</span>
+                            </td>
+                            <td>@(string.IsNullOrWhiteSpace(cd.MoTa) ? "—" : cd.MoTa)</td>
+                            <td class="text-end ql-num">@cd.SoSuKien</td>
+                            <td>
+                                <div class="ql-actions">
+                                    <a asp-action="Edit" asp-route-id="@cd.MaChuDe" class="ql-btn is-edit">Sửa</a>
+                                    @if (cd.SoSuKien == 0)
+                                    {
+                                        <form asp-action="Delete" method="post" class="d-inline"
+                                              onsubmit="return confirm('Xóa chủ đề này?');">
+                                            <input type="hidden" name="maChuDe" value="@cd.MaChuDe" />
+                                            <button type="submit" class="ql-btn is-danger">Xóa</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,198 @@
+﻿@model EventHub.Models.HoSoViewModel
+@{
+    ViewData["Title"] = "Hồ sơ của tôi";
+    var coAnh = !string.IsNullOrEmpty(Model.AnhDaiDienHienTai);
+    var chuaCoTen = string.IsNullOrWhiteSpace(Model.HoTen) || Model.HoTen.Contains('@');
+    var chuCai = string.IsNullOrWhiteSpace(Model.Email) ? "?" : Model.Email.Trim().Substring(0, 1).ToUpper();
+    if (!chuaCoTen) { chuCai = Model.HoTen.Trim().Substring(0, 1).ToUpper(); }
+}
+
+<div class="container pf-wrap">
+    <header class="pf-head">
+        <h1 class="pf-title">Hồ sơ của tôi</h1>
+        <p class="pf-sub">Quản lý thông tin cá nhân và bảo mật tài khoản.</p>
+    </header>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="pf-notice" id="pfNotice" role="status">@TempData["ThanhCong"]</div>
+    }
+
+    <form asp-action="Index" method="post" enctype="multipart/form-data" id="pfForm">
+        <div asp-validation-summary="ModelOnly" class="pf-error" role="alert"></div>
+
+        <div class="pf-layout">
+            <aside class="pf-card pf-side">
+                <div class="pf-cover" aria-hidden="true"></div>
+                <div class="pf-side-body">
+                    <label for="pfFile" class="pf-avatar-btn" title="Đổi ảnh đại diện">
+                        <img id="hsAnh" class="pf-avatar @(coAnh ? "" : "pf-hide")"
+                             src="@(coAnh ? Model.AnhDaiDienHienTai : null)" alt="Ảnh đại diện" />
+                        <span id="hsChu" class="pf-avatar pf-avatar-empty @(coAnh ? "pf-hide" : "")" aria-hidden="true">@chuCai</span>
+                        <span class="pf-cam" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+                        </span>
+                    </label>
+                    <input asp-for="AnhFile" id="pfFile" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden" />
+
+                    @if (chuaCoTen)
+                    {
+                        <h2 class="pf-name pf-name-empty">Chưa đặt họ tên</h2>
+                        <p class="pf-email">@Model.Email</p>
+                    }
+                    else
+                    {
+                        <h2 class="pf-name">@Model.HoTen</h2>
+                        <p class="pf-email">@Model.Email</p>
+                    }
+                    <span class="pf-role">@Model.TenVaiTro</span>
+
+                    <p class="pf-hint">Nhấn vào ảnh để đổi. JPG, PNG hoặc WebP, tối đa 2 MB.</p>
+                    <p id="pfFileErr" class="pf-file-err" role="alert" hidden></p>
+                    <span asp-validation-for="AnhFile" class="text-danger"></span>
+
+                    @if (coAnh)
+                    {
+                        <div class="form-check pf-remove">
+                            <input asp-for="XoaAnh" class="form-check-input" />
+                            <label asp-for="XoaAnh" class="form-check-label"></label>
+                        </div>
+                    }
+                </div>
+            </aside>
+
+            <div class="pf-main">
+                <section class="pf-card pf-section">
+                    <h2 class="pf-h">Thông tin cá nhân</h2>
+                    <p class="pf-p">Tên này hiển thị trên vé và danh sách tham dự.</p>
+                    <div class="pf-grid">
+                        <div>
+                            <label asp-for="HoTen" class="form-label"></label>
+                            <input asp-for="HoTen" class="form-control" autocomplete="name" maxlength="200" placeholder="Ví dụ: Nguyễn Văn An" />
+                            <span asp-validation-for="HoTen" class="text-danger"></span>
+                        </div>
+                        <div>
+                            <label asp-for="SoDienThoai" class="form-label"></label>
+                            <input asp-for="SoDienThoai" class="form-control" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ví dụ: 0901234567" />
+                            <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pf-card pf-section">
+                    <h2 class="pf-h">Thông tin đăng nhập</h2>
+                    <p class="pf-p">Email và vai trò do hệ thống quản lý nên bạn không tự đổi được.</p>
+                    <div class="pf-grid">
+                        <div>
+                            <label class="form-label">Email (tên đăng nhập)</label>
+                            <div class="pf-locked">
+                                <input class="form-control" value="@Model.Email" disabled />
+                                <svg class="pf-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">Vai trò</label>
+                            <div class="pf-locked">
+                                <input class="form-control" value="@Model.TenVaiTro" disabled />
+                                <svg class="pf-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pf-card pf-section pf-row">
+                    <div>
+                        <h2 class="pf-h">Mật khẩu</h2>
+                        <p class="pf-p mb-0">Nên đổi mật khẩu định kỳ để bảo vệ tài khoản.</p>
+                    </div>
+                    <a href="/Identity/Account/Manage/ChangePassword" class="pf-ghost">Đổi mật khẩu</a>
+                </section>
+
+                <div class="pf-bar">
+                    <span class="pf-status" id="pfTrangThai" aria-live="polite">
+                        <i class="pf-dot" aria-hidden="true"></i><span id="pfChu">Chưa có thay đổi</span>
+                    </span>
+                    <div class="pf-bar-btns">
+                        <a asp-action="Index" class="pf-ghost">Hủy thay đổi</a>
+                        <button type="submit" id="pfLuu" class="pf-btn">Lưu thay đổi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var form = document.getElementById('pfForm');
+            var f = document.getElementById('pfFile');
+            var img = document.getElementById('hsAnh');
+            var chu = document.getElementById('hsChu');
+            var loiAnh = document.getElementById('pfFileErr');
+            var bar = document.getElementById('pfTrangThai');
+            var chuTT = document.getElementById('pfChu');
+            var nutLuu = document.getElementById('pfLuu');
+            if (!form) return;
+
+            function chup() {
+                var p = [];
+                new FormData(form).forEach(function (v, k) {
+                    if (k === '__RequestVerificationToken') return;
+                    p.push(k + '=' + (v instanceof File ? v.name + ':' + v.size : v));
+                });
+                return p.join('&');
+            }
+            var goc = chup();
+
+            function capNhat() {
+                var doi = chup() !== goc;
+                bar.classList.toggle('is-dirty', doi);
+                chuTT.textContent = doi ? 'Có thay đổi chưa lưu' : 'Chưa có thay đổi';
+            }
+            form.addEventListener('input', capNhat);
+            form.addEventListener('change', capNhat);
+
+            // Chọn ảnh: kiểm tra dung lượng, xem trước
+            if (f && img && chu) {
+                f.addEventListener('change', function () {
+                    var file = f.files && f.files[0];
+                    loiAnh.hidden = true;
+                    if (!file) return;
+                    if (!file.type.startsWith('image/')) {
+                        f.value = '';
+                        loiAnh.textContent = 'Tệp đã chọn không phải ảnh.';
+                        loiAnh.hidden = false;
+                        return;
+                    }
+                    if (file.size > 2 * 1024 * 1024) {
+                        f.value = '';
+                        loiAnh.textContent = 'Ảnh lớn hơn 2 MB. Hãy chọn ảnh nhỏ hơn.';
+                        loiAnh.hidden = false;
+                        capNhat();
+                        return;
+                    }
+                    img.src = URL.createObjectURL(file);
+                    img.classList.remove('pf-hide');
+                    chu.classList.add('pf-hide');
+                });
+            }
+
+            // Chống bấm Lưu hai lần
+            form.addEventListener('submit', function (e) {
+                setTimeout(function () {
+                    if (e.defaultPrevented) return;
+                    nutLuu.disabled = true;
+                    nutLuu.textContent = 'Đang lưu...';
+                }, 0);
+            });
+
+            // Thông báo thành công tự ẩn
+            var tb = document.getElementById('pfNotice');
+            if (tb) {
+                setTimeout(function () { tb.classList.add('is-hide'); }, 5000);
+            }
+        })();
+    </script>
+}

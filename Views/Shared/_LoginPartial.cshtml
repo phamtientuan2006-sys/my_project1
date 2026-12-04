@@ -1,26 +1,29 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
-<ul class="navbar-nav">
+@{
+    var email = User.Identity?.Name ?? "";
+    var initial = string.IsNullOrWhiteSpace(email) ? "U" : email.Trim().Substring(0, 1).ToUpper();
+    var shortName = email.Contains('@') ? email.Split('@')[0] : email;
+}
+
+<div class="eh-auth-nav mt-2 mt-xl-0">
 @if (SignInManager.IsSignedIn(User))
 {
-    <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
-    </li>
-    <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
-        </form>
-    </li>
+    <a class="eh-user-pill" asp-controller="HoSo" asp-action="Index" title="Hồ sơ cá nhân (@email)">
+        <span class="eh-user-ava" aria-hidden="true">@initial</span>
+        <span>@shortName</span>
+    </a>
+    <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+        <button type="submit" class="eh-btn-ghost">
+            <i class="bi bi-box-arrow-right"></i> Đăng xuất
+        </button>
+    </form>
 }
 else
 {
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
-    </li>
+    <a class="eh-btn-ghost" asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>
+    <a class="eh-btn-primary" asp-area="Identity" asp-page="/Account/Register">Đăng ký</a>
 }
-</ul>
+</div>

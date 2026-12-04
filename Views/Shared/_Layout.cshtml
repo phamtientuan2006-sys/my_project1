@@ -1,35 +1,85 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - EventHub</title>
     <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/EventHub.styles.css" asp-append-version="true" />
 </head>
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Act(string c) => string.Equals(ctl, c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">EventHub</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+    <header class="eh-header">
+        <nav class="navbar navbar-expand-xl eh-nav" aria-label="Điều hướng chính">
+            <div class="container-fluid eh-nav-inner">
+                <a class="navbar-brand eh-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="eh-logo" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="3"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                    </span>
+                    <span>EventHub</span>
+                </a>
+                <button class="navbar-toggler eh-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#ehMenu" aria-controls="ehMenu"
+                        aria-expanded="false" aria-label="Mở menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse" id="ehMenu">
+                    <ul class="navbar-nav me-auto eh-nav-list ms-xl-3">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link eh-link @Act("Home")" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door"></i> Trang chủ
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link eh-link @Act("SuKien")" asp-controller="SuKien" asp-action="Index">
+                                <i class="bi bi-compass"></i> Sự kiện
+                            </a>
                         </li>
                         @if (User.IsInRole("NguoiThamDu"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Ve" asp-action="Index">Vé của tôi</a>
+                                <a class="nav-link eh-link @Act("Ve")" asp-controller="Ve" asp-action="Index">
+                                    <i class="bi bi-qr-code"></i> Vé của tôi
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link eh-link @Act("DangKy")" asp-controller="DangKy" asp-action="CuaToi">
+                                    <i class="bi bi-calendar2-check"></i> Sự kiện của tôi
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole("QuanTriVien"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link eh-link" asp-controller="ThongKe" asp-action="TongQuan">
+                                    <i class="bi bi-speedometer2"></i> Trang quản trị
+                                </a>
+                            </li>
+                        }
+                        else if (User.IsInRole("BanToChuc"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link eh-link @Act("QuanLySuKien")" asp-controller="QuanLySuKien" asp-action="Index">
+                                    <i class="bi bi-speedometer2"></i> Trang quản lý
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole("NhanVienCheckIn"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link eh-link @Act("CheckIn")" asp-controller="CheckIn" asp-action="Index">
+                                    <i class="bi bi-upc-scan"></i> Check-in
+                                </a>
                             </li>
                         }
                     </ul>
@@ -38,17 +88,71 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - EventHub - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main role="main" class="eh-main">
+        @RenderBody()
+    </main>
+
+    <footer class="eh-footer">
+        <div class="container-fluid eh-nav-inner">
+            <div class="eh-footer-grid">
+                <div>
+                    <a class="eh-footer-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="eh-logo" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="3"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                        </span>
+                        <span>EventHub</span>
+                    </a>
+                    <p class="eh-footer-desc">
+                        Nền tảng khám phá, đăng ký sự kiện, phát hành vé QR điện tử và vận hành check-in chuyên nghiệp theo thời gian thực.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="eh-footer-title">Khám phá</h3>
+                    <ul class="eh-footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li><a asp-controller="SuKien" asp-action="Index">Tất cả sự kiện</a></li>
+                        @if (User.IsInRole("NguoiThamDu"))
+                        {
+                            <li><a asp-controller="Ve" asp-action="Index">Vé của tôi</a></li>
+                            <li><a asp-controller="DangKy" asp-action="CuaToi">Sự kiện đã đăng ký</a></li>
+                        }
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="eh-footer-title">Tài khoản</h3>
+                    <ul class="eh-footer-links">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li><a asp-controller="HoSo" asp-action="Index">Hồ sơ cá nhân</a></li>
+                            <li><a href="/Identity/Account/Manage/ChangePassword">Đổi mật khẩu</a></li>
+                        }
+                        else
+                        {
+                            <li><a asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a></li>
+                            <li><a asp-area="Identity" asp-page="/Account/Register">Tạo tài khoản</a></li>
+                        }
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="eh-footer-title">Pháp lý &amp; Hỗ trợ</h3>
+                    <ul class="eh-footer-links">
+                        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Chính sách quyền riêng tư</a></li>
+                        <li><a href="mailto:support@eventhub.vn">support@eventhub.vn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="eh-footer-bottom">
+                <span>&copy; 2026 EventHub. Nền tảng quản lý sự kiện toàn diện.</span>
+                <span>Được xây dựng trên ASP.NET Core</span>
+            </div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

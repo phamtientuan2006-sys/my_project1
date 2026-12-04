@@ -1,4 +1,4 @@
-﻿using EventHub.Models;
+using EventHub.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -50,6 +50,20 @@ namespace EventHub.Data
                     NgayTao = DateTime.Now
                 };
                 dbContext.NguoiDungs.Add(adminNguoiDung);
+                await dbContext.SaveChangesAsync();
+            }
+
+            // tao chu de mau neu chua co
+            if (!await dbContext.ChuDes.AnyAsync())
+            {
+                dbContext.ChuDes.AddRange(
+                    new ChuDe { TenChuDe = "Công nghệ & AI", MoTa = "Hội thảo công nghệ, trí tuệ nhân tạo, lập trình và chuyển đổi số." },
+                    new ChuDe { TenChuDe = "Khởi nghiệp & Kinh doanh", MoTa = "Chia sẻ kinh nghiệm khởi nghiệp, quản trị doanh nghiệp và đầu tư." },
+                    new ChuDe { TenChuDe = "Thiết kế & Sáng tạo", MoTa = "UI/UX, đồ họa, sản phẩm số và tư duy thiết kế." },
+                    new ChuDe { TenChuDe = "Marketing & Truyền thông", MoTa = "Chiến lược thương hiệu, truyền thông số và tăng trưởng." },
+                    new ChuDe { TenChuDe = "Kỹ năng & Phát triển bản thân", MoTa = "Định hướng nghề nghiệp, kỹ năng mềm và lãnh đạo." },
+                    new ChuDe { TenChuDe = "Cộng đồng & Workshop", MoTa = "Hoạt động giao lưu cộng đồng và thực hành chuyên sâu." }
+                );
                 await dbContext.SaveChangesAsync();
             }
         }

@@ -1,0 +1,126 @@
+@model EventHub.Models.SuKienFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="ql-error" role="alert"></div>
+<input type="hidden" asp-for="MaSuKien" />
+
+<div class="adm-form-grid">
+    <div class="d-grid gap-4">
+        <section class="eh-form-card">
+            <h2 class="h5 fw-bold mb-1"><i class="bi bi-file-earmark-text text-primary me-1"></i> Thông tin sự kiện</h2>
+            <p class="small text-muted mb-3">Tên gọi, chủ đề phân loại, địa điểm và nội dung giới thiệu.</p>
+
+            <div class="mb-3">
+                <label asp-for="TieuDe" class="form-label"></label>
+                <input asp-for="TieuDe" class="form-control" placeholder="Ví dụ: Hội thảo Công nghệ AI &amp; Tương lai 2026" />
+                <span asp-validation-for="TieuDe" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label asp-for="MaChuDe" class="form-label"></label>
+                        <a asp-controller="ChuDe" asp-action="Create" asp-route-returnUrl="@Context.Request.Path"
+                           class="au-link small mb-2">+ Thêm chủ đề</a>
+                    </div>
+                    <select asp-for="MaChuDe" asp-items="(SelectList)ViewBag.ChuDe" class="form-select">
+                        <option value="">-- Chọn chủ đề --</option>
+                    </select>
+                    <span asp-validation-for="MaChuDe" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DiaDiem" class="form-label"></label>
+                    <input asp-for="DiaDiem" class="form-control" placeholder="Trung tâm Hội nghị Quốc gia / Online..." />
+                    <span asp-validation-for="DiaDiem" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div>
+                <label asp-for="MoTa" class="form-label"></label>
+                <textarea asp-for="MoTa" class="form-control" rows="5" placeholder="Mô tả nội dung nổi bật, đối tượng tham gia, giá trị mang lại..."></textarea>
+            </div>
+        </section>
+
+        <section class="eh-form-card">
+            <h2 class="h5 fw-bold mb-1"><i class="bi bi-clock text-primary me-1"></i> Thời gian, Quy mô &amp; Check-in</h2>
+            <p class="small text-muted mb-3">Thiết lập lịch diễn ra, giới hạn chỗ ngồi và khung giờ mở/đóng check-in.</p>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label asp-for="ThoiGianBatDau" class="form-label"></label>
+                    <input asp-for="ThoiGianBatDau" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="ThoiGianBatDau" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ThoiGianKetThuc" class="form-label"></label>
+                    <input asp-for="ThoiGianKetThuc" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="ThoiGianKetThuc" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="SucChua" class="form-label"></label>
+                    <input asp-for="SucChua" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="SucChua" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="HanDangKy" class="form-label"></label>
+                    <input asp-for="HanDangKy" type="datetime-local" class="form-control" />
+                    <div class="form-text">Để trống: đến lúc sự kiện bắt đầu.</div>
+                    <span asp-validation-for="HanDangKy" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ThoiGianMoCheckIn" class="form-label"></label>
+                    <input asp-for="ThoiGianMoCheckIn" type="datetime-local" class="form-control" />
+                    <div class="form-text">Để trống: trước giờ bắt đầu 2 tiếng.</div>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ThoiGianDongCheckIn" class="form-label"></label>
+                    <input asp-for="ThoiGianDongCheckIn" type="datetime-local" class="form-control" />
+                    <div class="form-text">Để trống: khi sự kiện kết thúc.</div>
+                    <span asp-validation-for="ThoiGianDongCheckIn" class="text-danger small"></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="d-grid gap-4">
+        <section class="eh-form-card">
+            <h2 class="h5 fw-bold mb-1"><i class="bi bi-image text-primary me-1"></i> Ảnh bìa sự kiện</h2>
+            <p class="small text-muted mb-3">Tỷ lệ ngang (16:9 hoặc 16:10) hiển thị đẹp nhất trên trang chủ.</p>
+
+            <div class="eh-dropzone">
+                <img id="skPreviewImg"
+                     src="@(string.IsNullOrEmpty(Model.AnhBiaHienTai) ? "" : Model.AnhBiaHienTai)"
+                     class="eh-preview-img @(string.IsNullOrEmpty(Model.AnhBiaHienTai) ? "d-none" : "")"
+                     alt="Xem trước ảnh bìa" />
+
+                <div id="skPreviewEmpty" class="py-3 @(string.IsNullOrEmpty(Model.AnhBiaHienTai) ? "" : "d-none")">
+                    <i class="bi bi-cloud-arrow-up fs-1 text-primary d-block mb-1"></i>
+                    <div class="fw-semibold small text-dark">Chọn ảnh bìa từ máy tính</div>
+                    <div class="text-muted" style="font-size:.78rem;">JPG, PNG hoặc WebP &middot; tối đa 2 MB</div>
+                </div>
+
+                <input asp-for="AnhBiaFile" id="skAnhBiaInput" type="file" accept="image/jpeg,image/png,image/webp" class="form-control mt-2" />
+                <span asp-validation-for="AnhBiaFile" class="text-danger small d-block mt-1"></span>
+
+                @if (!string.IsNullOrEmpty(Model.AnhBiaHienTai))
+                {
+                    <div class="form-check text-start mt-2">
+                        <input asp-for="XoaAnh" class="form-check-input" />
+                        <label asp-for="XoaAnh" class="form-check-label small fw-semibold"></label>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="eh-form-card bg-light">
+            <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Quy trình xuất bản</h2>
+            <ul class="small text-muted ps-3 mb-0 d-grid gap-2">
+                <li>Sự kiện mới tạo sẽ ở trạng thái <strong>Nháp</strong> để bạn kiểm tra lại nội dung.</li>
+                <li>Sau khi tạo, vào <strong>Phiên &amp; NV</strong> để thêm lịch trình và phân công nhân viên check-in.</li>
+                <li>Bấm <strong>Công bố</strong> ở danh sách để mở đăng ký cho người tham dự.</li>
+            </ul>
+        </section>
+    </div>
+</div>

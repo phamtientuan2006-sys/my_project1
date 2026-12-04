@@ -1,46 +1,124 @@
-﻿@model List<EventHub.Models.VeViewModel>
+@model List<EventHub.Models.VeViewModel>
 @{
     ViewData["Title"] = "Vé của tôi";
 }
 
-<div class="container py-4">
-    <h2 class="mb-4">Vé của tôi</h2>
+<div class="container ve-wrap">
+    <header class="dg-head">
+        <div>
+            <span class="hm-eyebrow">Ví vé điện tử</span>
+            <h1 class="ci-title">Vé của tôi</h1>
+            <p class="ci-sub">Xuất trình mã QR bên dưới cho nhân viên tại cổng check-in để vào tham dự sự kiện.</p>
+        </div>
+        <a asp-controller="DangKy" asp-action="CuaToi" class="nt-ghost">
+            <i class="bi bi-calendar2-check"></i> Lịch sử đăng ký
+        </a>
+    </header>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+    else if (TempData["Loi"] != null)
+    {
+        <div class="ql-error" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Loi"]</div>
+    }
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">Bạn chưa đăng ký sự kiện nào.</div>
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true"><i class="bi bi-ticket-perforated"></i></div>
+            <h2>Bạn chưa có vé nào</h2>
+            <p>Đăng ký một sự kiện để nhận vé điện tử kèm mã QR định danh ngay tại đây.</p>
+            <a asp-controller="SuKien" asp-action="Index" class="dg-add mt-3">
+                <i class="bi bi-compass"></i> Khám phá sự kiện
+            </a>
+        </div>
     }
     else
     {
-        <div class="row">
+        <div class="ve-grid">
             @foreach (var ve in Model)
             {
-                <div class="col-md-4 mb-4">
-                    <div class="card shadow-sm text-center h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">@ve.TieuDe</h5>
-                            <p class="small text-muted mb-2">
-                                @ve.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")<br />
-                                @ve.DiaDiem
-                            </p>
-                            @* Nhúng ảnh QR trực tiếp từ chuỗi base64, không cần lưu file *@
-                            <img src="data:image/png;base64,@ve.QrBase64" alt="Mã QR vé" class="img-fluid" style="max-width:220px" />
-                            <p class="mt-2 mb-1 small text-break">Mã vé: @ve.SoVe</p>
-                            @if (ve.TrangThaiVe == "HopLe")
+                var huy = ve.TrangThaiSuKien == "DaHuy";
+                var khongDung = huy || ve.TrangThaiVe != "HopLe";
+
+                <article class="ve-card @(khongDung ? "is-off" : "")">
+                    <div class="ve-top">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <span class="badge bg-white bg-opacity-25 text-white rounded-pill px-2 py-1 small">
+                                <i class="bi bi-ticket-detailed me-1"></i> E-Ticket
+                            </span>
+                            @if (huy)
                             {
-                                <span class="badge bg-success">Hợp lệ</span>
+                                <span class="ql-st is-DaHuy">Sự kiện đã hủy</span>
+                            }
+                            else if (ve.TrangThaiVe == "HopLe")
+                            {
+                                <span class="ql-st is-DangMo">Hợp lệ</span>
                             }
                             else if (ve.TrangThaiVe == "DaSuDung")
                             {
-                                <span class="badge bg-secondary">Đã sử dụng</span>
+                                <span class="ql-st is-KetThuc">Đã check-in</span>
                             }
                             else
                             {
-                                <span class="badge bg-danger">Đã hủy</span>
+                                <span class="ql-st is-DaHuy">Đã hủy</span>
                             }
                         </div>
+
+                        <h2 class="ve-title">@ve.TieuDe</h2>
+                        <p class="ve-meta">
+                            <span><i class="bi bi-clock"></i> @ve.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")</span>
+                            <span><i class="bi bi-geo-alt"></i> @(string.IsNullOrWhiteSpace(ve.DiaDiem) ? "Đang cập nhật" : ve.DiaDiem)</span>
+                        </p>
                     </div>
-                </div>
+
+                    <div class="ve-divider" aria-hidden="true">
+                        <div class="ve-dash"></div>
+                    </div>
+
+                    <div class="ve-bottom">
+                        @if (huy)
+                        {
+                            <div class="ql-error ve-cancel">
+                                <i class="bi bi-x-circle-fill"></i>
+                                <span>Sự kiện này đã bị hủy. Vé không còn giá trị sử dụng.</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="ve-qr-frame">
+                                <img src="@ve.QrBase64" alt="Mã QR vé @ve.SoVe" class="ve-qr" />
+                            </div>
+                            <p class="ve-code">MÃ VÉ: @ve.SoVe</p>
+
+                            @if (ve.TrangThaiVe == "HopLe")
+                            {
+                                <div class="ve-actions">
+                                    <a asp-action="TaiAnh" asp-route-maDangKy="@ve.MaDangKy" class="ql-btn is-edit">
+                                        <i class="bi bi-download"></i> Tải ảnh vé
+                                    </a>
+                                    <form asp-controller="DangKy" asp-action="Huy" method="post"
+                                          onsubmit="return confirm('Bạn chắc chắn muốn hủy đăng ký sự kiện này?');">
+                                        <input type="hidden" name="maDangKy" value="@ve.MaDangKy" />
+                                        <button type="submit" class="ql-btn is-danger">
+                                            <i class="bi bi-x-lg"></i> Hủy đăng ký
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                            else if (ve.TrangThaiVe == "DaSuDung")
+                            {
+                                <p class="small text-muted mb-0 mt-1">Vé đã được sử dụng để check-in tại sự kiện.</p>
+                            }
+                            else
+                            {
+                                <p class="small text-muted mb-0 mt-1">Vé đã bị hủy.</p>
+                            }
+                        }
+                    </div>
+                </article>
             }
         </div>
     }

@@ -1,0 +1,136 @@
+﻿@model EventHub.Models.DanhSachNguoiThamDuViewModel
+@using EventHub.Models
+@{
+    ViewData["Title"] = "Người tham dự";
+}
+
+<div class="container-fluid nt-wrap">
+    <a asp-controller="QuanLySuKien" asp-action="ChiTiet" asp-route-id="@Model.SuKien.MaSuKien"
+       class="nt-back">&larr; Chi tiết sự kiện</a>
+
+    <header class="nt-head">
+        <h1 class="ci-title">Người tham dự</h1>
+        <p class="ci-sub">@Model.SuKien.TieuDe &middot; @Model.SuKien.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</p>
+    </header>
+
+    <div class="nt-stats">
+        <div class="nt-stat">
+            <div class="nt-stat-num">@Model.TongDangKy <span class="nt-stat-of">/ @Model.SuKien.SucChua</span></div>
+            <div class="nt-stat-label">Đăng ký / Sức chứa</div>
+        </div>
+        <div class="nt-stat is-ok">
+            <div class="nt-stat-num">@Model.DaCheckIn</div>
+            <div class="nt-stat-label">Đã check-in</div>
+        </div>
+        <div class="nt-stat is-wait">
+            <div class="nt-stat-num">@Model.ChuaCheckIn</div>
+            <div class="nt-stat-label">Chưa check-in</div>
+        </div>
+        <div class="nt-stat is-bad">
+            <div class="nt-stat-num">@Model.DaHuy</div>
+            <div class="nt-stat-label">Đã hủy</div>
+        </div>
+    </div>
+
+    <form method="get" asp-action="Index" class="nt-filter">
+        <input type="hidden" name="maSuKien" value="@Model.SuKien.MaSuKien" />
+        <div class="nt-filter-search">
+            <label for="tuKhoa" class="visually-hidden">Từ khóa</label>
+            <input id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" class="form-control" placeholder="Tìm theo họ tên hoặc email" />
+        </div>
+        <div class="nt-filter-status">
+            <label for="trangThai" class="visually-hidden">Trạng thái</label>
+            <select id="trangThai" name="trangThai" class="form-select">
+                <option value="" selected="@(string.IsNullOrEmpty(Model.TrangThai))">Tất cả trạng thái</option>
+                <option value="DaDangKy" selected="@(Model.TrangThai == "DaDangKy")">Đã đăng ký</option>
+                <option value="DaCheckIn" selected="@(Model.TrangThai == "DaCheckIn")">Đã check-in</option>
+                <option value="ChuaCheckIn" selected="@(Model.TrangThai == "ChuaCheckIn")">Chưa check-in</option>
+                <option value="DaHuy" selected="@(Model.TrangThai == "DaHuy")">Đã hủy</option>
+            </select>
+        </div>
+        <div class="nt-filter-actions">
+            <button type="submit" class="dg-add nt-btn">Lọc</button>
+            <a asp-action="Index" asp-route-maSuKien="@Model.SuKien.MaSuKien" class="nt-ghost">Đặt lại</a>
+            <a asp-action="XuatCsv" asp-route-maSuKien="@Model.SuKien.MaSuKien"
+               asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@Model.TrangThai"
+               class="nt-csv">Xuất CSV</a>
+        </div>
+    </form>
+
+    @if (!Model.Dong.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true">&#9786;</div>
+            <h2>Không tìm thấy người tham dự</h2>
+            <p>Thử đổi từ khóa hoặc chọn trạng thái khác, hoặc nhấn Đặt lại để xem toàn bộ danh sách.</p>
+        </div>
+    }
+    else
+    {
+        <div class="dg-panel table-responsive">
+            <table class="dg-table nt-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Họ tên</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">SĐT</th>
+                        <th scope="col">Ngày đăng ký</th>
+                        <th scope="col">Đăng ký</th>
+                        <th scope="col">Vé</th>
+                        <th scope="col">Check-in</th>
+                        <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Dong)
+                    {
+                        <tr>
+                            <td class="nt-name">@r.HoTen</td>
+                            <td>@r.Email</td>
+                            <td>@r.SoDienThoai</td>
+                            <td>@ThoiGianHelper.Gio(r.NgayDangKy)</td>
+                            <td>
+                                <span class="nt-badge @(r.TrangThaiDangKy == "DaDangKy" ? "is-reg" : "is-cancel")">
+                                    @ThoiGianHelper.NhanDangKy(r.TrangThaiDangKy)
+                                </span>
+                            </td>
+                            <td>@ThoiGianHelper.NhanVe(r.TrangThaiVe)</td>
+                            <td>
+                                @if (r.ThoiGianCheckIn != null)
+                                {
+                                    <span class="nt-in">@ThoiGianHelper.Gio(r.ThoiGianCheckIn)</span>
+                                    <small class="nt-how">@ThoiGianHelper.NhanHinhThuc(r.HinhThuc)</small>
+                                }
+                                else
+                                {
+                                    <span class="nt-none">Chưa check-in</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="ChiTiet" asp-route-id="@r.MaDangKy" class="nt-detail">Chi tiết</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="nt-pager" aria-label="Phân trang">
+            <span class="nt-count">@Model.TongSoDong kết quả &middot; Trang @Model.Trang / @Model.TongTrang</span>
+            <div class="nt-pager-btns">
+                @if (Model.Trang > 1)
+                {
+                    <a class="nt-ghost" asp-action="Index"
+                       asp-route-maSuKien="@Model.SuKien.MaSuKien" asp-route-tuKhoa="@Model.TuKhoa"
+                       asp-route-trangThai="@Model.TrangThai" asp-route-trang="@(Model.Trang - 1)">&laquo; Trước</a>
+                }
+                @if (Model.Trang < Model.TongTrang)
+                {
+                    <a class="nt-ghost" asp-action="Index"
+                       asp-route-maSuKien="@Model.SuKien.MaSuKien" asp-route-tuKhoa="@Model.TuKhoa"
+                       asp-route-trangThai="@Model.TrangThai" asp-route-trang="@(Model.Trang + 1)">Sau &raquo;</a>
+                }
+            </div>
+        </nav>
+    }
+</div>

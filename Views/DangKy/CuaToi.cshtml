@@ -1,0 +1,147 @@
+@model EventHub.Models.DangKyCuaToiViewModel
+@using EventHub.Models
+@{
+    ViewData["Title"] = "Sự kiện của tôi";
+    string Tab(string loc) => Model.Loc == loc ? "eh-pill-tab active" : "eh-pill-tab";
+}
+
+<div class="container dg-wrap">
+    <header class="dg-head">
+        <div>
+            <span class="hm-eyebrow">Hoạt động cá nhân</span>
+            <h1 class="ci-title">Sự kiện của tôi</h1>
+            <p class="ci-sub">Theo dõi lịch sử đăng ký, trạng thái check-in và các sự kiện sắp diễn ra.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="SuKien" asp-action="Index" class="nt-ghost">
+                <i class="bi bi-compass"></i> Khám phá thêm
+            </a>
+            <a asp-controller="Ve" asp-action="Index" class="dg-add">
+                <i class="bi bi-qr-code"></i> Vé của tôi
+            </a>
+        </div>
+    </header>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+    @if (TempData["Loi"] != null)
+    {
+        <div class="ql-error" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Loi"]</div>
+    }
+
+    <nav class="eh-pill-tabs" aria-label="Lọc trạng thái tham dự">
+        <a class="@Tab("")" asp-action="CuaToi">
+            <span>Tất cả</span>
+            <span class="eh-pill-count">@Model.TongTatCa</span>
+        </a>
+        <a class="@Tab("SapToi")" asp-action="CuaToi" asp-route-loc="SapToi">
+            <span>Sắp tới</span>
+            <span class="eh-pill-count">@Model.SoSapToi</span>
+        </a>
+        <a class="@Tab("DaThamDu")" asp-action="CuaToi" asp-route-loc="DaThamDu">
+            <span>Đã tham dự</span>
+            <span class="eh-pill-count">@Model.SoDaThamDu</span>
+        </a>
+        <a class="@Tab("VangMat")" asp-action="CuaToi" asp-route-loc="VangMat">
+            <span>Vắng mặt</span>
+            <span class="eh-pill-count">@Model.SoVangMat</span>
+        </a>
+        <a class="@Tab("Huy")" asp-action="CuaToi" asp-route-loc="Huy">
+            <span>Đã hủy</span>
+            <span class="eh-pill-count">@Model.SoHuy</span>
+        </a>
+    </nav>
+
+    @if (!Model.Dong.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon"><i class="bi bi-calendar2-x"></i></div>
+            <h2>Không có sự kiện nào trong mục này</h2>
+            <p>Hãy chuyển sang mục khác hoặc khám phá thêm các sự kiện mới đang mở đăng ký.</p>
+            <a asp-controller="SuKien" asp-action="Index" class="dg-add mt-3">Khám phá sự kiện</a>
+        </div>
+    }
+    else
+    {
+        <div class="dg-panel table-responsive">
+            <table class="dg-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Sự kiện</th>
+                        <th scope="col">Thời gian diễn ra</th>
+                        <th scope="col">Đăng ký lúc</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Dong)
+                    {
+                        var (nhan, mau) = TrangThaiThamDu.HienThi(r.MaTrangThai);
+                        var badgeClass = mau switch
+                        {
+                            "success" => "is-DangMo",
+                            "primary" => "is-DangDienRa",
+                            "warning" => "is-pause",
+                            "danger" => "is-DaHuy",
+                            _ => "is-KetThuc"
+                        };
+                        <tr>
+                            <td class="ql-event">
+                                <a asp-controller="SuKien" asp-action="Details" asp-route-id="@r.MaSuKien"
+                                   class="nt-name text-decoration-none">@r.TieuDe</a>
+                                <small class="ql-topic"><i class="bi bi-geo-alt me-1"></i>@(r.DiaDiem ?? "Đang cập nhật")</small>
+                            </td>
+                            <td class="ql-nowrap">@r.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <span class="ql-nowrap">@ThoiGianHelper.Gio(r.NgayDangKy)</span>
+                                @if (r.NgayHuy != null)
+                                {
+                                    <br /><small class="text-danger">Hủy lúc @ThoiGianHelper.Gio(r.NgayHuy)</small>
+                                }
+                            </td>
+                            <td>
+                                <span class="ql-st @badgeClass">@nhan</span>
+                                @if (r.ThoiGianCheckIn != null)
+                                {
+                                    <br /><small class="text-success fw-medium">Check-in @ThoiGianHelper.Gio(r.ThoiGianCheckIn)</small>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="ql-actions">
+                                    @if (r.MaTrangThai == "SapDienRa" || r.MaTrangThai == "ChuaCheckIn")
+                                    {
+                                        <a asp-controller="Ve" asp-action="Index" class="ql-btn is-edit">
+                                            <i class="bi bi-qr-code"></i> Xem vé
+                                        </a>
+                                    }
+                                    <a asp-controller="SuKien" asp-action="Details" asp-route-id="@r.MaSuKien" class="ql-btn">
+                                        Chi tiết
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="nt-pager" aria-label="Phân trang">
+            <span class="nt-count">Trang @Model.Trang / @Model.TongTrang</span>
+            <div class="nt-pager-btns">
+                @if (Model.Trang > 1)
+                {
+                    <a class="nt-ghost" asp-action="CuaToi" asp-route-loc="@Model.Loc"
+                       asp-route-trang="@(Model.Trang - 1)">&laquo; Trước</a>
+                }
+                @if (Model.Trang < Model.TongTrang)
+                {
+                    <a class="nt-ghost" asp-action="CuaToi" asp-route-loc="@Model.Loc"
+                       asp-route-trang="@(Model.Trang + 1)">Sau &raquo;</a>
+                }
+            </div>
+        </nav>
+    }
+</div>

@@ -1,3 +1,19 @@
-﻿@{
-    Layout = "_Layout";
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var act = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var area = ViewContext.RouteData.Values["area"]?.ToString() ?? "";
+
+    var adminControllers = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "QuanLySuKien", "ChuDe", "DienGia", "Phien", "NguoiThamDu", "ThongKe", "QuanTri", "CheckIn"
+    };
+
+    if (string.IsNullOrEmpty(area) && adminControllers.Contains(ctl))
+    {
+        Layout = "_AdminLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
 }

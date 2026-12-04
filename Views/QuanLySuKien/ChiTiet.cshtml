@@ -1,0 +1,171 @@
+@model EventHub.Models.ChiTietSuKienViewModel
+@using EventHub.Models
+@{
+    ViewData["Title"] = "Quản lý: " + Model.SuKien.TieuDe;
+}
+
+<div class="container dg-wrap">
+    <a asp-action="Index" class="nt-back"><i class="bi bi-arrow-left"></i> Quay lại quản lý sự kiện</a>
+
+    <div class="eh-card mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="ql-st is-@Model.SuKien.TrangThai">@ThoiGianHelper.NhanSuKien(Model.SuKien.TrangThai)</span>
+                    <span class="badge bg-light text-dark border">Sức chứa: @Model.SuKien.SucChua</span>
+                </div>
+                <h1 class="ci-title mb-1">@Model.SuKien.TieuDe</h1>
+                <p class="ci-sub">
+                    <i class="bi bi-calendar3 me-1"></i> @Model.SuKien.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm") &ndash; @Model.SuKien.ThoiGianKetThuc.ToString("dd/MM/yyyy HH:mm")
+                    &nbsp;&middot;&nbsp;
+                    <i class="bi bi-geo-alt me-1"></i> @(Model.SuKien.DiaDiem ?? "Đang cập nhật")
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="NguoiThamDu" asp-action="Index" asp-route-maSuKien="@Model.SuKien.MaSuKien" class="nt-ghost">
+                    <i class="bi bi-people"></i> Người tham dự
+                </a>
+                <a asp-controller="ThongKe" asp-action="TheoSuKien" asp-route-maSuKien="@Model.SuKien.MaSuKien" class="nt-ghost">
+                    <i class="bi bi-bar-chart"></i> Thống kê
+                </a>
+                <a asp-action="Edit" asp-route-id="@Model.SuKien.MaSuKien" class="dg-add">
+                    <i class="bi bi-pencil-square"></i> Sửa sự kiện
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+    @if (TempData["Loi"] != null)
+    {
+        <div class="ql-error" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Loi"]</div>
+    }
+
+    @* ===== PHIÊN HỘI THẢO ===== *@
+    <div class="dg-head mt-4 mb-3">
+        <div>
+            <h2 class="h4 fw-bold mb-1">Phiên hội thảo</h2>
+            <p class="ci-sub">Sắp xếp thời gian, phòng họp và diễn giả cho từng phiên trong sự kiện.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="DienGia" asp-action="Index" class="nt-ghost">
+                <i class="bi bi-mic"></i> Quản lý diễn giả
+            </a>
+            <a asp-controller="Phien" asp-action="Create" asp-route-maSuKien="@Model.SuKien.MaSuKien" class="dg-add">
+                <i class="bi bi-plus-lg"></i> Thêm phiên
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Phiens.Any())
+    {
+        <div class="ci-empty mb-5">
+            <div class="ci-empty-icon"><i class="bi bi-calendar2-plus"></i></div>
+            <h2>Sự kiện chưa có phiên hội thảo nào</h2>
+            <p>Thêm phiên đầu tiên để xây dựng lịch trình chi tiết cho người tham dự.</p>
+            <a asp-controller="Phien" asp-action="Create" asp-route-maSuKien="@Model.SuKien.MaSuKien" class="dg-add mt-3">Thêm phiên</a>
+        </div>
+    }
+    else
+    {
+        <div class="dg-panel table-responsive mb-5">
+            <table class="dg-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Tên phiên</th>
+                        <th scope="col">Thời gian</th>
+                        <th scope="col">Phòng họp</th>
+                        <th scope="col">Diễn giả</th>
+                        <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Phiens)
+                    {
+                        <tr>
+                            <td class="nt-name">@p.TieuDe</td>
+                            <td class="ql-nowrap">@p.ThoiGianBatDau.ToString("dd/MM HH:mm") &ndash; @p.ThoiGianKetThuc.ToString("HH:mm")</td>
+                            <td>@(string.IsNullOrWhiteSpace(p.PhongHop) ? "—" : p.PhongHop)</td>
+                            <td>@(p.MaDienGia.Any() ? string.Join(", ", p.MaDienGia.Select(d => d.HoTen)) : "—")</td>
+                            <td>
+                                <div class="ql-actions">
+                                    <a asp-controller="Phien" asp-action="Edit" asp-route-id="@p.MaPhien" class="ql-btn is-edit">Sửa</a>
+                                    <form asp-controller="Phien" asp-action="Xoa" method="post" class="d-inline"
+                                          onsubmit="return confirm('Xóa phiên này?');">
+                                        <input type="hidden" name="maPhien" value="@p.MaPhien" />
+                                        <button type="submit" class="ql-btn is-danger">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @* ===== NHÂN VIÊN CHECK-IN ===== *@
+    <div class="eh-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Nhân viên check-in</h2>
+                <p class="ci-sub">Phân công nhân viên quét mã QR và hỗ trợ check-in tại cổng.</p>
+            </div>
+        </div>
+
+        @if (!Model.PhanCongs.Any())
+        {
+            <div class="alert alert-warning rounded-3 mb-3">
+                <i class="bi bi-exclamation-circle me-1"></i> Chưa có nhân viên nào được phân công, sự kiện này chưa thể check-in.
+            </div>
+        }
+        else
+        {
+            <div class="d-grid gap-2 mb-4">
+                @foreach (var pc in Model.PhanCongs)
+                {
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded-3 border bg-light">
+                        <div class="dg-person">
+                            <span class="dg-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(pc.MaNhanVienNavigation.HoTen) ? "N" : pc.MaNhanVienNavigation.HoTen.Trim().Substring(0, 1).ToUpper())</span>
+                            <div>
+                                <div class="dg-name">@pc.MaNhanVienNavigation.HoTen</div>
+                                <div class="small text-muted">@pc.MaNhanVienNavigation.Email</div>
+                            </div>
+                        </div>
+                        <form asp-controller="PhanCong" asp-action="Go" method="post" class="d-inline"
+                              onsubmit="return confirm('Gỡ phân công nhân viên này?');">
+                            <input type="hidden" name="maPhanCong" value="@pc.MaPhanCong" />
+                            <button type="submit" class="ql-btn is-danger">Gỡ phân công</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (Model.NhanVienChuaPhanCong.Any())
+        {
+            <form asp-controller="PhanCong" asp-action="Them" method="post" class="row g-2 align-items-center">
+                <input type="hidden" name="maSuKien" value="@Model.SuKien.MaSuKien" />
+                <div class="col-md-7">
+                    <select name="maNhanVien" class="form-select">
+                        <option value="">-- Chọn nhân viên check-in để phân công --</option>
+                        @foreach (var nv in Model.NhanVienChuaPhanCong)
+                        {
+                            <option value="@nv.MaNguoiDung">@nv.HoTen (@nv.Email)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="dg-add"><i class="bi bi-person-plus"></i> Phân công</button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <p class="small text-muted mb-0">Không còn nhân viên check-in nào để gán thêm. Tài khoản nhân viên cần được quản trị viên cấp vai trò trước.</p>
+        }
+    </div>
+</div>

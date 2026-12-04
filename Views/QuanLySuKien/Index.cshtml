@@ -1,0 +1,216 @@
+@model EventHub.Models.DanhSachSuKienQuanLyViewModel
+@using EventHub.Models
+@{
+    ViewData["Title"] = "Quản lý sự kiện";
+    var trangThaiList = new[] { "Nhap", "DangMo", "DangDienRa", "KetThuc", "DaHuy" };
+    var dangMoCount = Model.Dong.Count(x => x.TrangThai == "DangMo");
+    var dangDienRaCount = Model.Dong.Count(x => x.TrangThai == "DangDienRa");
+    var tongDangKyTrang = Model.Dong.Sum(x => x.SoDangKy);
+}
+
+<div class="container-fluid ql-wrap">
+    <header class="dg-head">
+        <div>
+            <span class="hm-eyebrow">EventHub Studio</span>
+            <h1 class="ci-title">Quản lý sự kiện</h1>
+            <p class="ci-sub">Tạo, công bố và theo dõi hiệu suất các sự kiện của bạn.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="ChuDe" asp-action="Index" class="nt-ghost">
+                <i class="bi bi-tags"></i> Chủ đề
+            </a>
+            <a asp-controller="DienGia" asp-action="Index" class="nt-ghost">
+                <i class="bi bi-mic"></i> Diễn giả
+            </a>
+            <a asp-action="Create" class="dg-add">
+                <i class="bi bi-plus-circle"></i> Tạo sự kiện
+            </a>
+        </div>
+    </header>
+
+    <div class="nt-stats">
+        <div class="nt-stat">
+            <div class="nt-stat-num">@Model.TongSoDong</div>
+            <div class="nt-stat-label">Tổng số sự kiện</div>
+        </div>
+        <div class="nt-stat is-ok">
+            <div class="nt-stat-num text-success">@dangMoCount</div>
+            <div class="nt-stat-label">Đang mở đăng ký</div>
+        </div>
+        <div class="nt-stat is-wait">
+            <div class="nt-stat-num text-primary">@dangDienRaCount</div>
+            <div class="nt-stat-label">Đang diễn ra</div>
+        </div>
+        <div class="nt-stat">
+            <div class="nt-stat-num">@tongDangKyTrang</div>
+            <div class="nt-stat-label">Đăng ký (trang này)</div>
+        </div>
+    </div>
+
+    @if (TempData["ThanhCong"] != null)
+    {
+        <div class="dg-notice" role="status"><i class="bi bi-check-circle-fill"></i> @TempData["ThanhCong"]</div>
+    }
+    @if (TempData["Loi"] != null)
+    {
+        <div class="ql-error" role="alert"><i class="bi bi-exclamation-triangle-fill"></i> @TempData["Loi"]</div>
+    }
+
+    <form method="get" asp-action="Index" class="nt-filter">
+        <div class="nt-filter-search">
+            <label for="tuKhoa" class="visually-hidden">Từ khóa</label>
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" class="form-control border-start-0 ps-0" placeholder="Tìm theo tên hoặc địa điểm..." />
+            </div>
+        </div>
+        <div class="nt-filter-status">
+            <label for="trangThai" class="visually-hidden">Trạng thái</label>
+            <select id="trangThai" name="trangThai" class="form-select">
+                <option value="" selected="@(string.IsNullOrEmpty(Model.TrangThai))">Mọi trạng thái</option>
+                @foreach (var tt in trangThaiList)
+                {
+                    <option value="@tt" selected="@(Model.TrangThai == tt)">@ThoiGianHelper.NhanSuKien(tt)</option>
+                }
+            </select>
+        </div>
+        <div class="nt-filter-status">
+            <label for="maChuDe" class="visually-hidden">Chủ đề</label>
+            <select id="maChuDe" name="maChuDe" class="form-select">
+                <option value="">Mọi chủ đề</option>
+                @foreach (var cd in Model.DsChuDe)
+                {
+                    <option value="@cd.MaChuDe" selected="@(Model.MaChuDe == cd.MaChuDe)">@cd.TenChuDe</option>
+                }
+            </select>
+        </div>
+        <div class="nt-filter-actions">
+            <button type="submit" class="dg-add nt-btn"><i class="bi bi-funnel"></i> Lọc</button>
+            <a asp-action="Index" class="nt-ghost">Đặt lại</a>
+        </div>
+    </form>
+
+    @if (!Model.Dong.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true"><i class="bi bi-calendar-plus"></i></div>
+            <h2>Không có sự kiện phù hợp</h2>
+            <p>Thử đổi từ khóa hoặc bộ lọc, hoặc tạo sự kiện mới.</p>
+            <a asp-action="Create" class="dg-add mt-3"><i class="bi bi-plus-circle"></i> Tạo sự kiện</a>
+        </div>
+    }
+    else
+    {
+        <div class="dg-panel table-responsive">
+            <table class="dg-table ql-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Sự kiện</th>
+                        @if (Model.LaQuanTri)
+                        {
+                            <th scope="col">Người tổ chức</th>
+                        }
+                        <th scope="col">Bắt đầu</th>
+                        <th scope="col">Lấp đầy</th>
+                        <th scope="col" class="text-end">Check-in</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sk in Model.Dong)
+                    {
+                        var pct = sk.SucChua > 0 ? Math.Clamp((int)Math.Round(sk.SoDangKy * 100.0 / sk.SucChua), 0, 100) : 0;
+                        <tr>
+                            <td class="ql-event">
+                                <span class="nt-name">@sk.TieuDe</span>
+                                <div class="d-flex align-items-center gap-2 mt-1">
+                                    <span class="sk-topic">@sk.TenChuDe</span>
+                                    @if (sk.TrangThaiDuyet == "BiKhoa")
+                                    {
+                                        <span class="ql-st is-locked">Bị khóa</span>
+                                    }
+                                </div>
+                            </td>
+                            @if (Model.LaQuanTri)
+                            {
+                                <td>@sk.TenNguoiToChuc</td>
+                            }
+                            <td class="ql-nowrap">@sk.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="ql-cap-cell">
+                                <div class="d-flex justify-content-between small fw-bold text-dark">
+                                    <span>@sk.SoDangKy / @sk.SucChua</span>
+                                    <span class="text-muted">@pct%</span>
+                                </div>
+                                <div class="ql-cap-bar">
+                                    <div class="ql-cap-fill" style="width:@(pct)%"></div>
+                                </div>
+                            </td>
+                            <td class="text-end ql-num text-success">@sk.SoCheckIn</td>
+                            <td><span class="ql-st is-@sk.TrangThai">@ThoiGianHelper.NhanSuKien(sk.TrangThai)</span></td>
+                            <td>
+                                <div class="ql-actions">
+                                    <a asp-action="ChiTiet" asp-route-id="@sk.MaSuKien" class="ql-btn" title="Phiên &amp; nhân viên">
+                                        <i class="bi bi-sliders"></i> Phiên &amp; NV
+                                    </a>
+                                    <a asp-controller="NguoiThamDu" asp-action="Index" asp-route-maSuKien="@sk.MaSuKien" class="ql-btn" title="Người tham dự">
+                                        <i class="bi bi-people"></i> Tham dự
+                                    </a>
+                                    <a asp-controller="ThongKe" asp-action="TheoSuKien" asp-route-maSuKien="@sk.MaSuKien" class="ql-btn" title="Thống kê">
+                                        <i class="bi bi-bar-chart"></i> Thống kê
+                                    </a>
+
+                                    @if (sk.TrangThai == "Nhap" && sk.TrangThaiDuyet == "DaDuyet")
+                                    {
+                                        <form asp-action="CongBo" method="post" class="d-inline"
+                                              onsubmit="return confirm('Công bố sự kiện? Sau đó mọi người sẽ thấy và đăng ký được.');">
+                                            <input type="hidden" name="maSuKien" value="@sk.MaSuKien" />
+                                            <button type="submit" class="ql-btn is-go"><i class="bi bi-rocket-takeoff"></i> Công bố</button>
+                                        </form>
+                                    }
+                                    @if (sk.TrangThai == "DangMo")
+                                    {
+                                        <form asp-action="GoCongBo" method="post" class="d-inline"
+                                              onsubmit="return confirm('Gỡ công bố? Sự kiện sẽ ẩn và không nhận đăng ký mới; người đã đăng ký vẫn giữ vé.');">
+                                            <input type="hidden" name="maSuKien" value="@sk.MaSuKien" />
+                                            <button type="submit" class="ql-btn is-pause"><i class="bi bi-pause-circle"></i> Tạm dừng</button>
+                                        </form>
+                                    }
+                                    @if (sk.TrangThai != "KetThuc" && sk.TrangThai != "DaHuy")
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@sk.MaSuKien" class="ql-btn is-edit">
+                                            <i class="bi bi-pencil"></i> Sửa
+                                        </a>
+                                        <form asp-action="Huy" method="post" class="d-inline"
+                                              onsubmit="return confirm('Hủy sự kiện này? Người đã đăng ký sẽ không còn tham dự được.');">
+                                            <input type="hidden" name="maSuKien" value="@sk.MaSuKien" />
+                                            <button type="submit" class="ql-btn is-danger"><i class="bi bi-x-lg"></i> Hủy</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="nt-pager" aria-label="Phân trang">
+            <span class="nt-count">@Model.TongSoDong sự kiện &middot; Trang @Model.Trang / @Model.TongTrang</span>
+            <div class="nt-pager-btns">
+                @if (Model.Trang > 1)
+                {
+                    <a class="nt-ghost" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa"
+                       asp-route-trangThai="@Model.TrangThai" asp-route-maChuDe="@Model.MaChuDe"
+                       asp-route-trang="@(Model.Trang - 1)">&laquo; Trước</a>
+                }
+                @if (Model.Trang < Model.TongTrang)
+                {
+                    <a class="nt-ghost" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa"
+                       asp-route-trangThai="@Model.TrangThai" asp-route-maChuDe="@Model.MaChuDe"
+                       asp-route-trang="@(Model.Trang + 1)">Sau &raquo;</a>
+                }
+            </div>
+        </nav>
+    }
+</div>

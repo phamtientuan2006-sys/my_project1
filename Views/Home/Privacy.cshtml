@@ -1,6 +1,36 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Chính sách quyền riêng tư";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="container eh-form-shell">
+    <div class="eh-form-card">
+        <span class="hm-eyebrow">Pháp lý &amp; Bảo mật</span>
+        <h1 class="ci-title mb-2">Chính sách quyền riêng tư</h1>
+        <p class="ci-sub mb-4">Cập nhật lần cuối: 2026 &middot; EventHub cam kết bảo vệ dữ liệu cá nhân của người tham dự và ban tổ chức.</p>
+
+        <div class="d-grid gap-4 text-secondary" style="line-height:1.7;">
+            <section>
+                <h2 class="h5 fw-bold text-dark">1. Thông tin chúng tôi thu thập</h2>
+                <p class="mb-0">
+                    Khi bạn đăng ký tài khoản hoặc đăng ký tham dự sự kiện trên EventHub, hệ thống lưu trữ họ tên, email, số điện thoại (nếu cung cấp), ảnh đại diện và lịch sử đăng ký/check-in để phục vụ công tác phát hành vé và xác thực tại cổng.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="h5 fw-bold text-dark">2. Mục đích sử dụng dữ liệu</h2>
+                <ul class="mb-0">
+                    <li>Cấp mã vé QR điện tử duy nhất cho từng lượt đăng ký hợp lệ.</li>
+                    <li>Xác minh danh tính người tham dự khi check-in tại sự kiện.</li>
+                    <li>Hiển thị thống kê tổng hợp cho Ban tổ chức và Quản trị viên hệ thống.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="h5 fw-bold text-dark">3. Bảo mật &amp; Quyền kiểm soát</h2>
+                <p class="mb-0">
+                    Bạn có thể cập nhật thông tin cá nhân, thay đổi ảnh đại diện hoặc đổi mật khẩu bất kỳ lúc nào tại mục <a asp-controller="HoSo" asp-action="Index" class="au-link">Hồ sơ của tôi</a>. Dữ liệu không được chia sẻ cho bên thứ ba ngoài phạm vi tổ chức sự kiện bạn đã đăng ký.
+                </p>
+            </section>
+        </div>
+    </div>
+</div>

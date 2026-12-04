@@ -1,0 +1,47 @@
+@model EventHub.Models.SuKienFormViewModel
+@{
+    ViewData["Title"] = "Sửa sự kiện";
+}
+
+<div class="container-fluid eh-form-shell">
+    <a asp-action="Index" class="nt-back"><i class="bi bi-arrow-left"></i> Quay lại quản lý sự kiện</a>
+    <header class="dg-head mb-4">
+        <div>
+            <span class="hm-eyebrow">EventHub Studio</span>
+            <h1 class="ci-title">Chỉnh sửa sự kiện</h1>
+            <p class="ci-sub">Cập nhật thông tin, thời gian hoặc ảnh bìa cho sự kiện của bạn.</p>
+        </div>
+    </header>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <partial name="_Form" model="Model" />
+        <div class="pf-bar mt-4">
+            <span class="pf-status">
+                <i class="bi bi-pencil-square text-primary"></i> Chỉnh sửa thông tin sự kiện
+            </span>
+            <div class="pf-bar-btns">
+                <a asp-action="Index" class="nt-ghost">Quay lại</a>
+                <button type="submit" class="dg-add"><i class="bi bi-check2-circle"></i> Lưu thay đổi</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var input = document.getElementById('skAnhBiaInput');
+            var img = document.getElementById('skPreviewImg');
+            var empty = document.getElementById('skPreviewEmpty');
+            if (!input || !img) return;
+            input.addEventListener('change', function () {
+                var file = input.files && input.files[0];
+                if (!file || !file.type.startsWith('image/')) return;
+                img.src = URL.createObjectURL(file);
+                img.classList.remove('d-none');
+                if (empty) empty.classList.add('d-none');
+            });
+        })();
+    </script>
+}

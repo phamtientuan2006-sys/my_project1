@@ -1,0 +1,60 @@
+﻿@model List<EventHub.Models.SuKien>
+@{
+    ViewData["Title"] = "Check-in";
+    var homNay = DateTime.Today;
+}
+
+<div class="container ci-wrap">
+    <header class="ci-head">
+        <div>
+            <span class="hm-eyebrow">Vận hành cổng</span>
+            <h1 class="ci-title">Sự kiện được phân công</h1>
+            @if (Model.Any())
+            {
+                <p class="ci-sub">@Model.Count sự kiện. Chọn một sự kiện để bắt đầu quét mã check-in.</p>
+            }
+        </div>
+    </header>
+
+    @if (!Model.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true"><i class="bi bi-upc-scan"></i></div>
+            <h2>Chưa có sự kiện nào</h2>
+            <p>Bạn chưa được phân công check-in. Liên hệ quản trị viên để được thêm vào sự kiện.</p>
+        </div>
+    }
+    else
+    {
+        <div class="ci-list">
+            @foreach (var sk in Model.OrderBy(x => x.ThoiGianBatDau))
+            {
+                var laHomNay = sk.ThoiGianBatDau.Date == homNay;
+                var daQua = sk.ThoiGianBatDau.Date < homNay;
+                var trangThai = laHomNay ? "Hôm nay" : (daQua ? "Đã diễn ra" : "Sắp diễn ra");
+                var lop = laHomNay ? "is-today" : (daQua ? "is-past" : "is-upcoming");
+
+                <a class="ci-card @lop" asp-action="Quet" asp-route-maSuKien="@sk.MaSuKien">
+                    <div class="ci-date" aria-hidden="true">
+                        <span class="ci-day">@sk.ThoiGianBatDau.ToString("dd")</span>
+                        <span class="ci-month">Th@(sk.ThoiGianBatDau.Month)</span>
+                    </div>
+
+                    <div class="ci-body">
+                        <span class="ci-badge">@trangThai</span>
+                        <h2 class="ci-name">@sk.TieuDe</h2>
+                        <p class="ci-meta">
+                            <span>@sk.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")</span>
+                            @if (!string.IsNullOrWhiteSpace(sk.DiaDiem))
+                            {
+                                <span>@sk.DiaDiem</span>
+                            }
+                        </p>
+                    </div>
+
+                    <span class="ci-action">Quét mã</span>
+                </a>
+            }
+        </div>
+    }
+</div>

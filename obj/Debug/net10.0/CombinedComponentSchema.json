@@ -487,5 +487,5 @@
     }
   },
   "type": "object",
-  "SourceSegments": "C:\\Users\\hoang\\.nuget\\packages\\system.clientmodel\\1.16.0\\ConfigurationSchema.json;C:\\Users\\hoang\\.nuget\\packages\\openai\\2.15.0\\ConfigurationSchema.json"
+  "SourceSegments": "C:\\Users\\Admin\\.nuget\\packages\\system.clientmodel\\1.16.0\\ConfigurationSchema.json;C:\\Users\\Admin\\.nuget\\packages\\openai\\2.15.0\\ConfigurationSchema.json"
 }
